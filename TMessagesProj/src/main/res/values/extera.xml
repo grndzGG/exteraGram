@@ -1463,5 +1463,5 @@
 
     <!-- Ghost Mode -->
     <string name="GhostMode">Ghost Mode</string>
-    <string name="GhostModeInfo">Don't send read receipts and \"typing\" status</string>
+    <string name="GhostModeInfo">Don\'t send read receipts and \"typing\" status</string>
 </resources>
