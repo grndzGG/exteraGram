@@ -21,6 +21,8 @@ import android.text.Spanned
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.exteragram.messenger.*
+import com.exteragram.messenger.ExteraConfig
+
 import com.exteragram.messenger.ai.AiController
 import com.exteragram.messenger.ai.ui.activities.AiPreferencesActivity
 import com.exteragram.messenger.camera.CameraXSession
