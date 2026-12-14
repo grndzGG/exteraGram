@@ -99,6 +99,7 @@ class ChatsPreferencesActivity : BasePreferencesActivity() {
         REMOVE_MESSAGE_TAIL,
         REPLACE_EDITED_WITH_ICON,
         SHOW_ONLINE_STATUS,
+        GHOST_MODE,
         HIDE_SHARE_BUTTON,
         SHOW_RESULTS_BEFORE_VOTING,
         MESSAGE_MENU,
@@ -385,6 +386,7 @@ class ChatsPreferencesActivity : BasePreferencesActivity() {
         items.add(uCheck(ChatsItem.REMOVE_MESSAGE_TAIL, getString(R.string.RemoveMessageTail), removeMessageTail, linkAlias = "removeMessageTail"))
         items.add(uCheck(ChatsItem.REPLACE_EDITED_WITH_ICON, LocaleController.formatString(R.string.ReplaceEditedWithIcon, getString(R.string.EditedMessage)), replaceEditedWithIcon, linkAlias = "replaceEditedWithIcon"))
         items.add(uCheck(ChatsItem.SHOW_ONLINE_STATUS, getString(R.string.ShowOnlineStatus), showOnlineStatus, linkAlias = "showOnlineStatus"))
+        items.add(uCheck(ChatsItem.GHOST_MODE, getString(R.string.GhostMode), ghostMode, getString(R.string.GhostModeInfo), linkAlias = "ghostMode"))
         items.add(uCheck(ChatsItem.SHOW_FORWARDS_COUNT, getString(R.string.ShowForwardsCount), showForwardsCount, linkAlias = "showForwardsCount"))
         items.add(uCheck(ChatsItem.HIDE_SHARE_BUTTON, LocaleController.formatString(R.string.HideShareButton, getString(R.string.ShareFile)), hideShareButton, linkAlias = "hideShareButton"))
         items.add(uCheck(ChatsItem.SHOW_RESULTS_BEFORE_VOTING, getString(R.string.ShowPollResultsBeforeVoting), showResultsBeforeVoting, getString(R.string.ShowPollResultsBeforeVotingHint), linkAlias = "showResultsBeforeVoting"))
@@ -476,6 +478,9 @@ class ChatsPreferencesActivity : BasePreferencesActivity() {
             ChatsItem.SHOW_ONLINE_STATUS -> {
                 toggleBooleanSettingAndRefresh(item) { showOnlineStatus = it }
                 messagesPreviewCell?.refreshMessages()
+            }
+            ChatsItem.GHOST_MODE -> {
+                toggleBooleanSettingAndRefresh(item) { ExteraConfig.ghostMode = it }
             }
             ChatsItem.SHOW_FORWARDS_COUNT -> {
                 toggleBooleanSettingAndRefresh(item) { showForwardsCount = it }
