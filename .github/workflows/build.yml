@@ -58,7 +58,7 @@ jobs:
       - name: Build Full Arm64 Debug APK
         run: |
           chmod +x gradlew
-          ./gradlew :TMessagesProj:assembleFullArm64Debug --no-daemon
+          ./gradlew :TMessagesProj:assembleLiteArm64Debug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
