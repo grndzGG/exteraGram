@@ -1414,4 +1414,16 @@
     <string name="MaximumReactionsGroupValue_many">%d реакций на сообщение</string>
     <string name="MaximumReactionsGroupValue_other">%d реакций на сообщение</string>
     <string name="MaximumReactionsGroupInfo">Ограничьте количество разных реакций, которые можно поставить на сообщение, включая уже отправленные.</string>
+    <!-- Ghost Mode & Ayu Features -->
+    <string name="AyuFeatures">Призрак и фишки</string>
+    <string name="GhostMode">Режим призрака</string>
+    <string name="GhostModeInfo">Не отправлять отметки о прочтении и статус «печатает»</string>
+    <string name="GhostHideOnline">Скрывать статус «в сети»</string>
+    <string name="GhostHideOnlineInfo">Всегда оставаться оффлайн для других</string>
+    <string name="GhostHideStoryViews">Скрывать просмотр историй</string>
+    <string name="GhostHideStoryViewsInfo">Не отправлять отметку о просмотре чужих историй</string>
+    <string name="SaveDeletedMessages">Сохранять удалённые сообщения</string>
+    <string name="SaveDeletedMessagesInfo">Оставлять в чатах сообщения, удалённые собеседником</string>
+    <string name="SaveEditedMessages">Сохранять историю изменений</string>
+    <string name="SaveEditedMessagesInfo">Сохранять прошлый текст при редактировании сообщений</string>
 </resources>
