@@ -1461,7 +1461,16 @@
     <string name="MessageExportStickerToUser">Sticker sent to **%1$s**.</string>
     <string name="MessageExportStickerToChats">Sticker sent to **%1$s**.</string>
 
-    <!-- Ghost Mode -->
+    <!-- Ghost Mode & Ayu Features -->
+    <string name="AyuFeatures">Ayu &amp; Ghost</string>
     <string name="GhostMode">Ghost Mode</string>
     <string name="GhostModeInfo">Don\'t send read receipts and \"typing\" status</string>
+    <string name="GhostHideOnline">Hide Online Status</string>
+    <string name="GhostHideOnlineInfo">Always appear offline to others</string>
+    <string name="GhostHideStoryViews">Hide Story Views</string>
+    <string name="GhostHideStoryViewsInfo">Don\'t send read receipts when viewing stories</string>
+    <string name="SaveDeletedMessages">Save Deleted Messages</string>
+    <string name="SaveDeletedMessagesInfo">Keep messages deleted by other users in chats</string>
+    <string name="SaveEditedMessages">Save Edit History</string>
+    <string name="SaveEditedMessagesInfo">Keep previous text when a message is edited</string>
 </resources>
