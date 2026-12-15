@@ -1265,6 +1265,7 @@ public class MessagesController extends BaseController implements NotificationCe
         public int maxId;
         public int maxDate;
         public long sendRequestTime;
+        public boolean bypassGhost;
     }
 
     public static class PrintingUser {
@@ -14784,7 +14785,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     private void completeReadTask(ReadTask task) {
-        if (ExteraConfig.getGhostMode()) {
+        if (ExteraConfig.getGhostMode() && !task.bypassGhost) {
             return;
         }
         if (task.replyId != 0 && task.monoForumPeerId == 0) {
@@ -14902,10 +14903,10 @@ public class MessagesController extends BaseController implements NotificationCe
         getConnectionsManager().sendRequest(req, null);
     }
 
+    public static boolean bypassGhostRead = false;
+
     public void markDialogAsRead(long dialogId, int maxPositiveId, int maxNegativeId, int maxDate, boolean popup, long threadId, int countDiff, boolean readNow, int scheduledCount) {
-        if (ExteraConfig.getGhostMode()) {
-            return;
-        }
+        final boolean bypassGhost = bypassGhostRead;
 
         boolean createReadTask;
 
@@ -15052,7 +15053,10 @@ public class MessagesController extends BaseController implements NotificationCe
                         }
                     }
                 }
-                currentReadTask.maxDate = maxDate;
+                if (bypassGhost) {
+                        currentReadTask.bypassGhost = true;
+                    }
+                    currentReadTask.maxDate = maxDate;
                 currentReadTask.maxId = maxPositiveId;
                 if (readNow) {
                     completeReadTask(currentReadTask);
