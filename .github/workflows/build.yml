@@ -55,13 +55,13 @@ jobs:
           SIGNING_KEY_STORE_PASSWORD = $SIGNING_KEY_STORE_PASSWORD
           EOF
 
-      - name: Build Full Arm64 Debug APK
+      - name: Build Lite Arm64 Release APK
         run: |
           chmod +x gradlew
-          ./gradlew :TMessagesProj:assembleLiteArm64Debug --no-daemon
+          ./gradlew :TMessagesProj:assembleLiteArm64Release --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: exteraGram-arm64-debug
+          name: exteraGram-arm64-release
           path: TMessagesProj/build/outputs/apk/**/*.apk
