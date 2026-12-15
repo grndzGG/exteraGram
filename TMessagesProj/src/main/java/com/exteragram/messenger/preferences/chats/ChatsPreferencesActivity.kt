@@ -21,7 +21,6 @@ import android.text.Spanned
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.exteragram.messenger.*
-import com.exteragram.messenger.ExteraConfig
 
 import com.exteragram.messenger.ai.AiController
 import com.exteragram.messenger.ai.ui.activities.AiPreferencesActivity
@@ -482,7 +481,7 @@ class ChatsPreferencesActivity : BasePreferencesActivity() {
                 messagesPreviewCell?.refreshMessages()
             }
             ChatsItem.GHOST_MODE -> {
-                toggleBooleanSettingAndRefresh(item) { ExteraConfig.ghostMode = it }
+                toggleBooleanSettingAndRefresh(item) { ghostMode = it }
             }
             ChatsItem.SHOW_FORWARDS_COUNT -> {
                 toggleBooleanSettingAndRefresh(item) { showForwardsCount = it }
