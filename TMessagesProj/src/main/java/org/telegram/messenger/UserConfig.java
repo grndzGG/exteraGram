@@ -26,6 +26,7 @@ import org.telegram.ui.Components.BulletinFactory;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import com.exteragram.messenger.ExteraConfig;
 
 public class UserConfig extends BaseController {
 
@@ -601,6 +602,9 @@ public class UserConfig extends BaseController {
     }
 
     public boolean isPremium() {
+        if (ExteraConfig.getLocalPremium()) {
+            return true;
+        }
         TLRPC.User user = currentUser;
         if (user == null) {
             return false;
