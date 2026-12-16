@@ -78,6 +78,7 @@ import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.AdjustPanLayoutHelper;
+import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ArticleViewer;
@@ -378,6 +379,7 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
     public void open(Context context, TL_stories.StoryItem storyItem, ArrayList<Long> peerIds, int position, StoriesController.StoriesList storiesList, TL_stories.PeerStories userStories, PlaceProvider placeProvider, boolean reversed) {
         open(UserConfig.selectedAccount, context, storyItem, peerIds, position, storiesList, userStories, placeProvider, reversed);
     }
+    private static boolean bypassGhostPrompt = false;
     public void open(int account, Context context, TL_stories.StoryItem storyItem, ArrayList<Long> peerIds, int position, StoriesController.StoriesList storiesList, TL_stories.PeerStories userStories, PlaceProvider placeProvider, boolean reversed) {
         if (!isContextSafe(context)) {
             doOnAnimationReadyRunnables.clear();
@@ -389,6 +391,25 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
         }
         if (isShowing) {
             doOnAnimationReadyRunnables.clear();
+            return;
+        }
+        if (!bypassGhostPrompt && ExteraConfig.getSuggestGhostForStories() && !ExteraConfig.getGhostHideStoryViews()) {
+            new AlertDialog.Builder(context)
+                    .setTitle(LocaleController.getString(R.string.GhostMode))
+                    .setMessage(LocaleController.getString(R.string.SuggestGhostForStoriesPrompt))
+                    .setPositiveButton(LocaleController.getString(R.string.EnableAndOpen), (d, w) -> {
+                        ExteraConfig.setGhostHideStoryViews(true);
+                        open(account, context, storyItem, peerIds, position, storiesList, userStories, placeProvider, reversed);
+                    })
+                    .setNegativeButton(LocaleController.getString(R.string.OpenNormally), (d, w) -> {
+                        bypassGhostPrompt = true;
+                        try {
+                            open(account, context, storyItem, peerIds, position, storiesList, userStories, placeProvider, reversed);
+                        } finally {
+                            bypassGhostPrompt = false;
+                        }
+                    })
+                    .show();
             return;
         }
         setSpeed(1f);
