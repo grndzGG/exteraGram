@@ -1497,4 +1497,11 @@
  <string name="GhostStatusInDialogsInfo">Shows a ghost icon in the chat list title when Ghost Mode is active.</string>
  <string name="ClearSpyDatabase">Clear saved deleted messages</string>
  <string name="ClearSpyDatabaseDone">Deleted messages cache cleared.</string>
+<string name="AyuFilters">Filters</string>
+<string name="EnableFilters">Enable filters</string>
+<string name="EnableFiltersInfo">Enable filters to hide messages by keywords or regular expressions.</string>
+<string name="AddFilter">Add filter</string>
+<string name="AddFilterHint">Keyword or regex pattern</string>
+<string name="ClearFilters">Clear all filters</string>
+<string name="FilterRemoved">Filter removed</string>
 </resources>
