@@ -19141,6 +19141,10 @@ public class MessagesController extends BaseController implements NotificationCe
                     deletedMessages.put(0, arrayList);
                 }
                 arrayList.addAll(update.messages);
+                } else {
+                    for (int a = 0; a < update.messages.size(); a++) {
+                        ExteraConfig.markMessageDeleted(0, update.messages.get(a));
+                    }
                 }
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteQuickReplyMessages) {
                 TL_update.TL_updateDeleteQuickReplyMessages update = (TL_update.TL_updateDeleteQuickReplyMessages) baseUpdate;
@@ -19673,6 +19677,11 @@ public class MessagesController extends BaseController implements NotificationCe
                     deletedMessages.put(dialogId, arrayList);
                 }
                 arrayList.addAll(update.messages);
+                } else {
+                    long dId = -update.channel_id;
+                    for (int a = 0; a < update.messages.size(); a++) {
+                        ExteraConfig.markMessageDeleted(dId, update.messages.get(a));
+                    }
                 }
             } else if (baseUpdate instanceof TL_update.TL_updateChannel) {
                 if (BuildVars.LOGS_ENABLED) {
