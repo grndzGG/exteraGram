@@ -1492,4 +1492,9 @@
 <string name="TranslucentDeletedMessages">Translucent deleted messages</string>
 <string name="ShowDeletedMark">Deleted message mark</string>
 <string name="LocalPremium">Local Telegram Premium</string>
+ <string name="DisableAds">Disable ads</string>
+ <string name="GhostStatusInDialogs">Ghost status in dialogs</string>
+ <string name="GhostStatusInDialogsInfo">Shows a ghost icon in the chat list title when Ghost Mode is active.</string>
+ <string name="ClearSpyDatabase">Clear saved deleted messages</string>
+ <string name="ClearSpyDatabaseDone">Deleted messages cache cleared.</string>
 </resources>
