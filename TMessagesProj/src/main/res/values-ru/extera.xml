@@ -1425,7 +1425,7 @@
   <string name="MarkReadAfterActionInfo">Автоматически читает сообщение при отправке нового или при реакции на сообщение.</string>
   <string name="UseScheduledMessages">Использовать отложку</string>
   <string name="UseScheduledMessagesInfo">Автоматически ставит задержку в ~12 секунд при отправке сообщений. При использовании этой функции вы не будете появляться в сети.</string>
-  <string name="SendWithoutSound">Отправлять без звука</string>
+  <string name="AyuSendWithoutSound">Отправлять без звука</string>
   <string name="SendWithoutSoundInfo">Отправляет сообщения по умолчанию без звука.</string>
   <string name="SendWithoutSoundNever">Никогда</string>
   <string name="SendWithoutSoundAlways">Всегда</string>
