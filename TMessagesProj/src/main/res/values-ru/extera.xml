@@ -1445,4 +1445,9 @@
 <string name="TranslucentDeletedMessages">Полупрозрачные удалёнки</string>
 <string name="ShowDeletedMark">Метка удалёнок (🗑)</string>
 <string name="LocalPremium">Локальный Telegram Premium</string>
+ <string name="DisableAds">Отключить рекламу</string>
+ <string name="GhostStatusInDialogs">Статус призрака в списке диалогов</string>
+ <string name="GhostStatusInDialogsInfo">Статус режима призрака будет отображаться в заголовке списка чатов.</string>
+ <string name="ClearSpyDatabase">Очистить список удалёнок</string>
+ <string name="ClearSpyDatabaseDone">Список удалённых сообщений очищен.</string>
 </resources>
