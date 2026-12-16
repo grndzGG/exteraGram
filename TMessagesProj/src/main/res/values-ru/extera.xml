@@ -1415,15 +1415,26 @@
     <string name="MaximumReactionsGroupValue_other">%d реакций на сообщение</string>
     <string name="MaximumReactionsGroupInfo">Ограничьте количество разных реакций, которые можно поставить на сообщение, включая уже отправленные.</string>
     <!-- Ghost Mode & Ayu Features -->
-    <string name="AyuFeatures">Призрак и фишки</string>
-    <string name="GhostMode">Режим призрака</string>
-    <string name="GhostModeInfo">Не отправлять отметки о прочтении и статус «печатает»</string>
-    <string name="GhostHideOnline">Скрывать статус «в сети»</string>
-    <string name="GhostHideOnlineInfo">Всегда оставаться оффлайн для других</string>
-    <string name="GhostHideStoryViews">Скрывать просмотр историй</string>
-    <string name="GhostHideStoryViewsInfo">Не отправлять отметку о просмотре чужих историй</string>
-    <string name="SaveDeletedMessages">Сохранять удалённые сообщения</string>
-    <string name="SaveDeletedMessagesInfo">Оставлять в чатах сообщения, удалённые собеседником</string>
-    <string name="SaveEditedMessages">Сохранять историю изменений</string>
-    <string name="SaveEditedMessagesInfo">Сохранять прошлый текст при редактировании сообщений</string>
+  <string name="AyuFeatures">AyuGram</string>
+  <string name="GhostMode">Режим Призрака</string>
+  <string name="GhostDontReadMessages">Не читать сообщения</string>
+  <string name="GhostHideStoryViews">Не читать истории</string>
+  <string name="GhostDontSendTyping">Не отправлять «печатает»</string>
+  <string name="GhostHideOnline">Скрывать статус «в сети»</string>
+  <string name="MarkReadAfterAction">Читать при действиях</string>
+  <string name="MarkReadAfterActionInfo">Автоматически читает сообщение при отправке нового или при реакции на сообщение.</string>
+  <string name="UseScheduledMessages">Использовать отложку</string>
+  <string name="UseScheduledMessagesInfo">Автоматически ставит задержку в ~12 секунд при отправке сообщений. При использовании этой функции вы не будете появляться в сети.</string>
+  <string name="SendWithoutSound">Отправлять без звука</string>
+  <string name="SendWithoutSoundInfo">Отправляет сообщения по умолчанию без звука.</string>
+  <string name="SendWithoutSoundNever">Никогда</string>
+  <string name="SendWithoutSoundAlways">Всегда</string>
+  <string name="SendWithoutSoundInGhost">В призраке</string>
+  <string name="SuggestGhostForStories">Предлагать призрака для историй</string>
+  <string name="SuggestGhostForStoriesInfo">Показывает предупреждение перед открытием сторис, предлагая включить режим призрака.</string>
+  <string name="SpyMode">Шпион</string>
+  <string name="SaveDeletedMessages">Сохранять удалённые сообщения</string>
+  <string name="SaveDeletedMessagesInfo">Оставлять в чатах сообщения, удалённые собеседником</string>
+  <string name="SaveEditedMessages">Сохранять историю правок</string>
+  <string name="SaveEditedMessagesInfo">Сохранять прошлый текст при редактировании сообщений</string>
 </resources>
