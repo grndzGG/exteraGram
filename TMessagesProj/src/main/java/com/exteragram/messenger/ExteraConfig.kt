@@ -373,6 +373,63 @@ var showDeletedMark by BooleanPref(true)
 var localPremium by BooleanPref(false)
 var disableAds by BooleanPref(true)
 var ghostStatusInDialogs by BooleanPref(false)
+var enableMessageFilters by BooleanPref(false)
+
+private val messageFiltersList: MutableList<String> by lazy {
+val saved = preferences.getStringSet("ayu_message_filters", emptySet()) ?: emptySet()
+saved.sorted().toMutableList()
+}
+
+@JvmStatic
+fun getMessageFilters(): List<String> = synchronized(messageFiltersList) {
+ArrayList(messageFiltersList)
+}
+
+@JvmStatic
+fun addMessageFilter(pattern: String) {
+val trimmed = pattern.trim()
+if (trimmed.isEmpty()) return
+synchronized(messageFiltersList) {
+if (!messageFiltersList.contains(trimmed)) {
+messageFiltersList.add(trimmed)
+preferences.edit().putStringSet("ayu_message_filters", HashSet(messageFiltersList)).apply()
+}
+}
+}
+
+@JvmStatic
+fun removeMessageFilter(pattern: String) {
+synchronized(messageFiltersList) {
+if (messageFiltersList.remove(pattern)) {
+preferences.edit().putStringSet("ayu_message_filters", HashSet(messageFiltersList)).apply()
+}
+}
+}
+
+@JvmStatic
+fun clearMessageFilters() {
+synchronized(messageFiltersList) {
+messageFiltersList.clear()
+preferences.edit().remove("ayu_message_filters").apply()
+}
+}
+
+@JvmStatic
+fun isMessageFiltered(message: org.telegram.messenger.MessageObject?): Boolean {
+if (!enableMessageFilters || message == null || message.isOutOwner) return false
+val text = message.messageText?.toString() ?: message.messageOwner?.message ?: return false
+if (text.isEmpty()) return false
+val patterns = synchronized(messageFiltersList) { ArrayList(messageFiltersList) }
+for (p in patterns) {
+if (p.isEmpty()) continue
+try {
+if (Regex(p, RegexOption.IGNORE_CASE).containsMatchIn(text)) return true
+} catch (_: Exception) {
+if (text.contains(p, ignoreCase = true)) return true
+}
+}
+return false
+}
 
 private val deletedMessagesCache: MutableSet<String> by lazy {
     preferences.getStringSet("deleted_messages_set", emptySet())?.toMutableSet() ?: mutableSetOf()
