@@ -371,6 +371,8 @@ var showForwardsCount by BooleanPref(false)
 var translucentDeletedMessages by BooleanPref(true)
 var showDeletedMark by BooleanPref(true)
 var localPremium by BooleanPref(false)
+var disableAds by BooleanPref(true)
+var ghostStatusInDialogs by BooleanPref(false)
 
 private val deletedMessagesCache: MutableSet<String> by lazy {
     preferences.getStringSet("deleted_messages_set", emptySet())?.toMutableSet() ?: mutableSetOf()
@@ -394,6 +396,14 @@ fun isMessageDeleted(message: org.telegram.messenger.MessageObject?): Boolean {
     synchronized(deletedMessagesCache) {
         return deletedMessagesCache.contains(key) || deletedMessagesCache.contains(zeroKey)
     }
+}
+
+@JvmStatic
+fun clearDeletedMessages() {
+   synchronized(deletedMessagesCache) {
+      deletedMessagesCache.clear()
+      preferences.edit().remove("deleted_messages_set").apply()
+   }
 }
   fun isGhostActive(): Boolean = ghostMode || ghostHideOnline || ghostHideStoryViews || ghostDontSendTyping
 var hideShareButton by BooleanPref(true)
