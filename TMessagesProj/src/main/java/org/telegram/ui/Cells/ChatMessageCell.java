@@ -16699,6 +16699,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         }
 
         currentTimeString = new SpannableStringBuilder(timeString);
+        boolean isDeletedMsg = ExteraConfig.isMessageDeleted(currentMessageObject);
+        setAlpha(isDeletedMsg && ExteraConfig.getTranslucentDeletedMessages() ? 0.55f : 1.0f);
+        if (isDeletedMsg && ExteraConfig.getShowDeletedMark()) {
+            currentTimeString = new SpannableStringBuilder("🗑 ").append(currentTimeString);
+        }
         if (currentMessageObject.isStakedDice()) {
             currentTimeString = SpannableStringBuilder.valueOf(TextUtils.concat("💎", StarsIntroActivity.formatTON(currentMessageObject.getStakedDiceAmount()), "  ", currentTimeString));
             currentTimeString = StarsIntroActivity.replaceDiamond(currentTimeString, 0.55f, null, 0, dp(-.33f), 1.05f);
