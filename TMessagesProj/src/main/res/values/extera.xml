@@ -1484,4 +1484,12 @@
   <string name="SaveDeletedMessagesInfo">Keep messages deleted by other users in chats</string>
   <string name="SaveEditedMessages">Save edit history</string>
   <string name="SaveEditedMessagesInfo">Keep previous text when a message is edited</string>
+<string name="SuggestGhostForStoriesPrompt">Enable hiding story views before opening?</string>
+<string name="EnableAndOpen">Enable &amp; Open</string>
+<string name="OpenNormally">Open normally</string>
+<string name="AyuCustomization">Customization</string>
+<string name="AyuUsefulFeatures">Useful features</string>
+<string name="TranslucentDeletedMessages">Translucent deleted messages</string>
+<string name="ShowDeletedMark">Deleted message mark</string>
+<string name="LocalPremium">Local Telegram Premium</string>
 </resources>
