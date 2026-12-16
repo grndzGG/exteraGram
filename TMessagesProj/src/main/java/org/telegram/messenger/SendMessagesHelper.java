@@ -50,6 +50,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.UiThread;
 import androidx.collection.LongSparseArray;
 import androidx.core.view.inputmethod.InputContentInfoCompat;
+import com.exteragram.messenger.ExteraConfig;
 
 import com.exteragram.messenger.plugins.PluginsController;
 import com.exteragram.messenger.plugins.hooks.PluginsHooks;
@@ -4015,6 +4016,18 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         if (messageObject == null || parentFragment == null) {
             return;
         }
+        if (ExteraConfig.getMarkReadAfterAction()) {
+            long did = messageObject.getDialogId();
+            TLRPC.Dialog d = getMessagesController().dialogs_dict.get(did);
+            if (d != null && d.top_message != 0) {
+                MessagesController.bypassGhostRead = true;
+                try {
+                    getMessagesController().markDialogAsRead(did, d.top_message, d.top_message, d.last_message_date, false, 0, 0, true, 0);
+                } finally {
+                    MessagesController.bypassGhostRead = false;
+                }
+            }
+        }
         TLRPC.TL_messages_sendReaction req = new TLRPC.TL_messages_sendReaction();
         if (messageObject.messageOwner.isThreadMessage && messageObject.messageOwner.fwd_from != null) {
             req.peer = getMessagesController().getInputPeer(messageObject.getFromChatId());
@@ -4490,6 +4503,23 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         boolean notify = sendMessageParams.notify;
         int scheduleDate = sendMessageParams.scheduleDate;
         int scheduleRepeatPeriod = sendMessageParams.scheduleRepeatPeriod;
+        if (ExteraConfig.getSendWithoutSound() == 1 || (ExteraConfig.getSendWithoutSound() == 2 && ExteraConfig.isGhostActive())) {
+            notify = false;
+        }
+        if (ExteraConfig.getUseScheduledMessages() && scheduleDate == 0 && sendMessageParams.peer != 0 && !DialogObject.isEncryptedDialog(sendMessageParams.peer)) {
+            scheduleDate = getConnectionsManager().getCurrentTime() + 12;
+        }
+        if (ExteraConfig.getMarkReadAfterAction() && sendMessageParams.peer != 0) {
+            TLRPC.Dialog d = getMessagesController().dialogs_dict.get(sendMessageParams.peer);
+            if (d != null && d.top_message != 0) {
+                MessagesController.bypassGhostRead = true;
+                try {
+                    getMessagesController().markDialogAsRead(sendMessageParams.peer, d.top_message, d.top_message, d.last_message_date, false, 0, 0, true, 0);
+                } finally {
+                    MessagesController.bypassGhostRead = false;
+                }
+            }
+        }
         int ttl = sendMessageParams.ttl;
         Object parentObject = sendMessageParams.parentObject;
         MessageObject.SendAnimationData sendAnimationData = sendMessageParams.sendAnimationData;
