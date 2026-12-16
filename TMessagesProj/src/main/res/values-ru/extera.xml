@@ -1450,4 +1450,11 @@
  <string name="GhostStatusInDialogsInfo">Статус режима призрака будет отображаться в заголовке списка чатов.</string>
  <string name="ClearSpyDatabase">Очистить список удалёнок</string>
  <string name="ClearSpyDatabaseDone">Список удалённых сообщений очищен.</string>
+<string name="AyuFilters">Фильтры</string>
+<string name="EnableFilters">Включить фильтры</string>
+<string name="EnableFiltersInfo">Включите фильтры, чтобы скрывать сообщения по ключевым словам или регулярным выражениям.</string>
+<string name="AddFilter">Добавить фильтр</string>
+<string name="AddFilterHint">Ключевое слово или регулярное выражение</string>
+<string name="ClearFilters">Очистить все фильтры</string>
+<string name="FilterRemoved">Фильтр удалён</string>
 </resources>
