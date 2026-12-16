@@ -368,7 +368,33 @@ var showForwardsCount by BooleanPref(false)
   var suggestGhostForStories by BooleanPref(false)
   var saveDeletedMessages by BooleanPref(false)
   var saveEditedMessages by BooleanPref(false)
-  
+var translucentDeletedMessages by BooleanPref(true)
+var showDeletedMark by BooleanPref(true)
+var localPremium by BooleanPref(false)
+
+private val deletedMessagesCache: MutableSet<String> by lazy {
+    preferences.getStringSet("deleted_messages_set", emptySet())?.toMutableSet() ?: mutableSetOf()
+  }
+
+@JvmStatic
+fun markMessageDeleted(dialogId: Long, messageId: Int) {
+    val key = "${dialogId}_$messageId"
+    synchronized(deletedMessagesCache) {
+    if (deletedMessagesCache.add(key)) {
+        preferences.edit().putStringSet("deleted_messages_set", HashSet(deletedMessagesCache)).apply()
+}
+}
+}
+
+@JvmStatic
+fun isMessageDeleted(message: org.telegram.messenger.MessageObject?): Boolean {
+    if (message == null) return false
+    val key = "${message.dialogId}_${message.id}"
+    val zeroKey = "0_${message.id}"
+    synchronized(deletedMessagesCache) {
+        return deletedMessagesCache.contains(key) || deletedMessagesCache.contains(zeroKey)
+    }
+}
   fun isGhostActive(): Boolean = ghostMode || ghostHideOnline || ghostHideStoryViews || ghostDontSendTyping
 var hideShareButton by BooleanPref(true)
 var showResultsBeforeVoting by BooleanPref(false)
