@@ -50,7 +50,7 @@ class GhostPreferencesActivity : BasePreferencesActivity() {
         items.add(uCheck(GhostItem.USE_SCHEDULED, getString(R.string.UseScheduledMessages), useScheduledMessages, linkAlias = "useScheduledMessages"))
         items.add(UItem.asShadow(getString(R.string.UseScheduledMessagesInfo)))
 
-        items.add(uButton(GhostItem.SEND_WITHOUT_SOUND, getString(R.string.SendWithoutSound), value = getSendWithoutSoundValue(), linkAlias = "sendWithoutSound"))
+        items.add(uButton(GhostItem.SEND_WITHOUT_SOUND, getString(R.string.AyuSendWithoutSound), value = getSendWithoutSoundValue(), linkAlias = "sendWithoutSound"))
         items.add(UItem.asShadow(getString(R.string.SendWithoutSoundInfo)))
 
         items.add(uCheck(GhostItem.SUGGEST_GHOST_STORIES, getString(R.string.SuggestGhostForStories), suggestGhostForStories, linkAlias = "suggestGhostForStories"))
