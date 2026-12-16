@@ -1462,15 +1462,26 @@
     <string name="MessageExportStickerToChats">Sticker sent to **%1$s**.</string>
 
     <!-- Ghost Mode & Ayu Features -->
-    <string name="AyuFeatures">Ayu &amp; Ghost</string>
-    <string name="GhostMode">Ghost Mode</string>
-    <string name="GhostModeInfo">Don\'t send read receipts and \"typing\" status</string>
-    <string name="GhostHideOnline">Hide Online Status</string>
-    <string name="GhostHideOnlineInfo">Always appear offline to others</string>
-    <string name="GhostHideStoryViews">Hide Story Views</string>
-    <string name="GhostHideStoryViewsInfo">Don\'t send read receipts when viewing stories</string>
-    <string name="SaveDeletedMessages">Save Deleted Messages</string>
-    <string name="SaveDeletedMessagesInfo">Keep messages deleted by other users in chats</string>
-    <string name="SaveEditedMessages">Save Edit History</string>
-    <string name="SaveEditedMessagesInfo">Keep previous text when a message is edited</string>
+  <string name="AyuFeatures">AyuGram</string>
+  <string name="GhostMode">Ghost Mode</string>
+  <string name="GhostDontReadMessages">Don\'t send read receipts</string>
+  <string name="GhostHideStoryViews">Don\'t send story views</string>
+  <string name="GhostDontSendTyping">Don\'t send typing status</string>
+  <string name="GhostHideOnline">Hide online status</string>
+  <string name="MarkReadAfterAction">Mark read after action</string>
+  <string name="MarkReadAfterActionInfo">Automatically marks chat as read when sending a message or reaction.</string>
+  <string name="UseScheduledMessages">Use scheduled messages</string>
+  <string name="UseScheduledMessagesInfo">Automatically sets a ~12 second delay when sending messages so you stay offline.</string>
+  <string name="SendWithoutSound">Send without sound</string>
+  <string name="SendWithoutSoundInfo">Sends messages silently by default.</string>
+  <string name="SendWithoutSoundNever">Never</string>
+  <string name="SendWithoutSoundAlways">Always</string>
+  <string name="SendWithoutSoundInGhost">In Ghost Mode</string>
+  <string name="SuggestGhostForStories">Suggest ghost for stories</string>
+  <string name="SuggestGhostForStoriesInfo">Shows a warning before opening stories suggesting to enable Ghost Mode.</string>
+  <string name="SpyMode">Spy</string>
+  <string name="SaveDeletedMessages">Save deleted messages</string>
+  <string name="SaveDeletedMessagesInfo">Keep messages deleted by other users in chats</string>
+  <string name="SaveEditedMessages">Save edit history</string>
+  <string name="SaveEditedMessagesInfo">Keep previous text when a message is edited</string>
 </resources>
