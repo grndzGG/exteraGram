@@ -3366,6 +3366,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
+    private String getGhostActionBarTitle() {
+        String title = LocaleUtils.getActionBarTitle(currentAccount);
+        if (ExteraConfig.getGhostStatusInDialogs() && ExteraConfig.isGhostActive()) {
+            return title + " 👻";
+        }
+        return title;
+    }
     @Override
     public View createView(final Context context) {
         additionNavigationBarHeight = MainTabsUiHelper.getAdditionalNavigationBarHeight(hasMainTabs);
@@ -3718,7 +3725,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 logoDrawable.setColorFilter(lastLogoDrawableColor = getThemedColor(Theme.key_telegram_color_dialogsLogo), PorterDuff.Mode.MULTIPLY);
                 SpannableStringBuilder ssb = new SpannableStringBuilder(getString(R.string.AppName));
                 ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                actionBar.setTitle(actionBarDefaultTitle = LocaleUtils.getActionBarTitle(currentAccount), statusDrawable);
+                actionBar.setTitle(actionBarDefaultTitle = getGhostActionBarTitle(), statusDrawable);
                 updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);
             }
             if (folderId == 0) {
@@ -4052,7 +4059,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     }
                     if (ExteraConfig.getTabIcons() != TabIconsMode.ICONS_ONLY) {
                         if (lastTitleType == TabIconsMode.ICONS_ONLY) {
-                            actionBar.setTitle(LocaleUtils.getActionBarTitle(currentAccount), statusDrawable);
+                            actionBar.setTitle(getGhostActionBarTitle(), statusDrawable);
                             if (dialogStoriesCell != null) {
                                 dialogStoriesCell.setDialogsEmojiStatusVisible(tab.isDefault);
                                 dialogStoriesCell.setDialogsTitleOverride(null, false);
@@ -11305,7 +11312,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         } else if (id == NotificationCenter.userEmojiStatusUpdated) {
             updateStatus((TLRPC.User) args[0], true);
         } else if (id == NotificationCenter.currentUserPremiumStatusChanged) {
-            if (actionBar != null) actionBar.setTitle(actionBarDefaultTitle = LocaleUtils.getActionBarTitle(currentAccount), statusDrawable);
+            if (actionBar != null) actionBar.setTitle(actionBarDefaultTitle = getGhostActionBarTitle(), statusDrawable);
             updateStatus(UserConfig.getInstance(account).getCurrentUser(), true);
             updateStoriesPosting();
         } else if (id == NotificationCenter.onDatabaseReset) {
