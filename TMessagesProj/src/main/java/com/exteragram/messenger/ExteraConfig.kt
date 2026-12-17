@@ -364,7 +364,7 @@ var showForwardsCount by BooleanPref(false)
   var ghostDontSendTyping by BooleanPref(false)
   var markReadAfterAction by BooleanPref(true)
   var useScheduledMessages by BooleanPref(false)
-  var sendWithoutSound by IntPref(0)
+  var sendWithoutSound by IntegerPref(0)
   var suggestGhostForStories by BooleanPref(false)
   var saveDeletedMessages by BooleanPref(false)
   var saveEditedMessages by BooleanPref(false)
@@ -380,12 +380,10 @@ val saved = preferences.getStringSet("ayu_message_filters", emptySet()) ?: empty
 saved.sorted().toMutableList()
 }
 
-@JvmStatic
 fun getMessageFilters(): List<String> = synchronized(messageFiltersList) {
 ArrayList(messageFiltersList)
 }
 
-@JvmStatic
 fun addMessageFilter(pattern: String) {
 val trimmed = pattern.trim()
 if (trimmed.isEmpty()) return
@@ -397,7 +395,6 @@ preferences.edit().putStringSet("ayu_message_filters", HashSet(messageFiltersLis
 }
 }
 
-@JvmStatic
 fun removeMessageFilter(pattern: String) {
 synchronized(messageFiltersList) {
 if (messageFiltersList.remove(pattern)) {
@@ -406,7 +403,6 @@ preferences.edit().putStringSet("ayu_message_filters", HashSet(messageFiltersLis
 }
 }
 
-@JvmStatic
 fun clearMessageFilters() {
 synchronized(messageFiltersList) {
 messageFiltersList.clear()
@@ -414,7 +410,6 @@ preferences.edit().remove("ayu_message_filters").apply()
 }
 }
 
-@JvmStatic
 fun isMessageFiltered(message: org.telegram.messenger.MessageObject?): Boolean {
 if (!enableMessageFilters || message == null || message.isOutOwner) return false
 val text = message.messageText?.toString() ?: message.messageOwner?.message ?: return false
@@ -435,7 +430,6 @@ private val deletedMessagesCache: MutableSet<String> by lazy {
     preferences.getStringSet("deleted_messages_set", emptySet())?.toMutableSet() ?: mutableSetOf()
   }
 
-@JvmStatic
 fun markMessageDeleted(dialogId: Long, messageId: Int) {
     val key = "${dialogId}_$messageId"
     synchronized(deletedMessagesCache) {
@@ -445,7 +439,6 @@ fun markMessageDeleted(dialogId: Long, messageId: Int) {
 }
 }
 
-@JvmStatic
 fun isMessageDeleted(message: org.telegram.messenger.MessageObject?): Boolean {
     if (message == null) return false
     val key = "${message.dialogId}_${message.id}"
@@ -455,7 +448,6 @@ fun isMessageDeleted(message: org.telegram.messenger.MessageObject?): Boolean {
     }
 }
 
-@JvmStatic
 fun clearDeletedMessages() {
    synchronized(deletedMessagesCache) {
       deletedMessagesCache.clear()
