@@ -454,7 +454,39 @@ fun clearDeletedMessages() {
       preferences.edit().remove("deleted_messages_set").apply()
    }
 }
-  fun isGhostActive(): Boolean = ghostMode || ghostHideOnline || ghostHideStoryViews || ghostDontSendTyping
+  
+    fun recordMessageEdit(dialogId: Long, messageId: Int, oldText: String, newText: String, timestampSec: Int) {
+        val key = "edit_hist_${dialogId}_$messageId"
+        val raw = preferences.getString(key, null)
+        val arr = try {
+            if (raw.isNullOrEmpty()) org.json.JSONArray() else org.json.JSONArray(raw)
+        } catch (_: Exception) {
+            org.json.JSONArray()
+        }
+        val shouldSaveOld = arr.length() == 0
+        if (shouldSaveOld) {
+            val first = org.json.JSONObject()
+            first.put("t", 0)
+            first.put("text", oldText)
+            arr.put(first)
+        }
+        val entry = org.json.JSONObject()
+        entry.put("t", timestampSec)
+        entry.put("text", newText)
+        arr.put(entry)
+        preferences.edit().putString(key, arr.toString()).apply()
+    }
+
+    fun getMessageEditHistory(dialogId: Long, messageId: Int): String? {
+        val key = "edit_hist_${dialogId}_$messageId"
+        return preferences.getString(key, null)
+    }
+
+    fun hasMessageEditHistory(dialogId: Long, messageId: Int): Boolean {
+        val key = "edit_hist_${dialogId}_$messageId"
+        return preferences.contains(key)
+    }
+    fun isGhostActive(): Boolean = ghostMode || ghostHideOnline || ghostHideStoryViews || ghostDontSendTyping
 var hideShareButton by BooleanPref(true)
 var showResultsBeforeVoting by BooleanPref(false)
 var showCopyPhotoButton by BooleanPref(true)
