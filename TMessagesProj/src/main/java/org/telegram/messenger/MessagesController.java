@@ -19806,14 +19806,8 @@ public class MessagesController extends BaseController implements NotificationCe
                 if (ExteraConfig.getSaveEditedMessages() && !message.out && message.message != null && !message.message.isEmpty()) {
                     TLRPC.Message oldMessage = getMessagesStorage().getMessage(message.dialog_id, message.id);
                     if (oldMessage != null && oldMessage.message != null && !oldMessage.message.isEmpty() && !oldMessage.message.equals(message.message)) {
-                        String prefix = oldMessage.message + "\n\n✏️ [Изменено]:\n";
-                        message.message = prefix + message.message;
-                        if (message.entities != null) {
-                            int offsetShift = prefix.length();
-                            for (int a = 0, count = message.entities.size(); a < count; a++) {
-                                message.entities.get(a).offset += offsetShift;
-                            }
-                        }
+                        int ts = message.edit_date != 0 ? message.edit_date : getConnectionsManager().getCurrentTime();
+                        ExteraConfig.recordMessageEdit(message.dialog_id, message.id, oldMessage.message, message.message, ts);
                     }
                 }
 
