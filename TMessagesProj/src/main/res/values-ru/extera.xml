@@ -1457,4 +1457,14 @@
 <string name="AddFilterHint">Ключевое слово или регулярное выражение</string>
 <string name="ClearFilters">Очистить все фильтры</string>
 <string name="FilterRemoved">Фильтр удалён</string>
+ <string name="GhostDontReadContents">Не читать голосовые и кружки</string>
+<string name="ClearEditHistory">Очистить историю правок</string>
+<string name="ClearEditHistoryDone">История правок очищена.</string>
+<string name="DeletedMarkColor">Цвет метки удалёнок</string>
+<string name="ColorDefault">По умолчанию</string>
+<string name="ColorRed">Красный</string>
+<string name="ColorOrange">Оранжевый</string>
+<string name="ColorPink">Розовый</string>
+<string name="ColorPurple">Фиолетовый</string>
+<string name="ColorBlue">Синий</string>
 </resources>
