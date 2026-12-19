@@ -1514,4 +1514,24 @@
 <string name="AyuColorPink">Pink</string>
 <string name="AyuColorPurple">Purple</string>
 <string name="AyuColorBlue">Blue</string>
+    <string name="SpyViewSaved">View saved messages</string>
+    <string name="SpySaveIn">Save in</string>
+    <string name="SpyPrivateChats">Private chats</string>
+    <string name="SpyGroups">Groups</string>
+    <string name="SpyChannels">Channels</string>
+    <string name="SpyExceptions">Excluded chats</string>
+    <string name="SpyExceptionsEmpty">No excluded chats</string>
+    <string name="SpyAddException">Add chat ID to exclude</string>
+    <string name="SpyLimits">Storage limits</string>
+    <string name="SpyMaxEdits">Max edits per message</string>
+    <string name="SpyMaxDeleted">Max deleted entries</string>
+    <string name="SpyFilterAll">All</string>
+    <string name="SpyFilterDeleted">Deleted</string>
+    <string name="SpyFilterEdited">Edited</string>
+    <string name="SpyFilterChat">Chat / Channel</string>
+    <string name="SpyAllChats">All chats</string>
+    <string name="SpyNoEntries">Nothing saved yet</string>
+    <string name="SpyCopyText">Copy</string>
+    <string name="SpyCopied">Copied to clipboard</string>
+    <string name="SpyUsageFormat">Saved: deleted %1$d, edited %2$d (~%3$d KB)</string>
 </resources>
