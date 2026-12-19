@@ -1430,10 +1430,10 @@
   <string name="SendWithoutSoundNever">Никогда</string>
   <string name="SendWithoutSoundAlways">Всегда</string>
   <string name="SendWithoutSoundInGhost">В призраке</string>
-  <string name="SuggestGhostForStories">Предлагать призрака для историй</string>
+  <string name="SuggestGhostForStories">Спрашивать для сторис</string>
   <string name="SuggestGhostForStoriesInfo">Показывает предупреждение перед открытием сторис, предлагая включить режим призрака.</string>
   <string name="SpyMode">Шпион</string>
-  <string name="SaveDeletedMessages">Сохранять удалённые сообщения</string>
+  <string name="SaveDeletedMessages">Сохранять удалёнки</string>
   <string name="SaveDeletedMessagesInfo">Оставлять в чатах сообщения, удалённые собеседником</string>
   <string name="SaveEditedMessages">Сохранять историю правок</string>
   <string name="SaveEditedMessagesInfo">Сохранять прошлый текст при редактировании сообщений</string>
@@ -1446,7 +1446,7 @@
 <string name="ShowDeletedMark">Метка удалёнок (🗑)</string>
 <string name="LocalPremium">Локальный Telegram Premium</string>
  <string name="DisableAds">Отключить рекламу</string>
- <string name="GhostStatusInDialogs">Статус призрака в списке диалогов</string>
+ <string name="GhostStatusInDialogs">Значок призрака в шапке</string>
  <string name="GhostStatusInDialogsInfo">Статус режима призрака будет отображаться в заголовке списка чатов.</string>
  <string name="ClearSpyDatabase">Очистить список удалёнок</string>
  <string name="ClearSpyDatabaseDone">Список удалённых сообщений очищен.</string>
@@ -1457,10 +1457,10 @@
 <string name="AddFilterHint">Ключевое слово или регулярное выражение</string>
 <string name="ClearFilters">Очистить все фильтры</string>
 <string name="FilterRemoved">Фильтр удалён</string>
- <string name="GhostDontReadContents">Не читать голосовые и кружки</string>
+ <string name="GhostDontReadContents">Не читать голосовые</string>
 <string name="ClearEditHistory">Очистить историю правок</string>
 <string name="ClearEditHistoryDone">История правок очищена.</string>
-<string name="DeletedMarkColor">Цвет метки удалёнок</string>
+<string name="DeletedMarkColor">Цвет метки</string>
 <string name="AyuColorDefault">По умолчанию</string>
 <string name="AyuColorRed">Красный</string>
 <string name="AyuColorOrange">Оранжевый</string>
