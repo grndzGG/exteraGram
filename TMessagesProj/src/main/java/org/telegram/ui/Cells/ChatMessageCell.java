@@ -16710,6 +16710,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
             currentTimeString = mark.append(currentTimeString);
         }
+        if (currentMessageObject != null && ExteraConfig.isMessageReadOnlyLocally(currentMessageObject.getDialogId(), currentMessageObject.getId(), currentMessageObject.isOut())) {
+                    currentTimeString = new SpannableStringBuilder("👻 ").append(currentTimeString);
+        }
         if (currentMessageObject.isStakedDice()) {
             currentTimeString = SpannableStringBuilder.valueOf(TextUtils.concat("💎", StarsIntroActivity.formatTON(currentMessageObject.getStakedDiceAmount()), "  ", currentTimeString));
             currentTimeString = StarsIntroActivity.replaceDiamond(currentTimeString, 0.55f, null, 0, dp(-.33f), 1.05f);
