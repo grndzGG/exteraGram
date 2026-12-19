@@ -1504,4 +1504,14 @@
 <string name="AddFilterHint">Keyword or regex pattern</string>
 <string name="ClearFilters">Clear all filters</string>
 <string name="FilterRemoved">Filter removed</string>
+ <string name="GhostDontReadContents">Don\'t read voice/video notes</string>
+ <string name="ClearEditHistory">Clear edit history</string>
+<string name="ClearEditHistoryDone">Edit history cleared.</string>
+<string name="DeletedMarkColor">Deleted mark color</string>
+<string name="ColorDefault">Default</string>
+<string name="ColorRed">Red</string>
+<string name="ColorOrange">Orange</string>
+<string name="ColorPink">Pink</string>
+<string name="ColorPurple">Purple</string>
+<string name="ColorBlue">Blue</string>
 </resources>
