@@ -362,6 +362,7 @@ var showForwardsCount by BooleanPref(false)
   var ghostHideOnline by BooleanPref(false)
   var ghostHideStoryViews by BooleanPref(false)
   var ghostDontSendTyping by BooleanPref(false)
+  var ghostDontReadContents by BooleanPref(false)
   var markReadAfterAction by BooleanPref(true)
   var useScheduledMessages by BooleanPref(false)
   var sendWithoutSound by IntegerPref(0)
@@ -370,6 +371,7 @@ var showForwardsCount by BooleanPref(false)
   var saveEditedMessages by BooleanPref(false)
 var translucentDeletedMessages by BooleanPref(true)
 var showDeletedMark by BooleanPref(true)
+var deletedMarkColor by IntegerPref(0)
 var localPremium by BooleanPref(false)
 var disableAds by BooleanPref(true)
 var ghostStatusInDialogs by BooleanPref(false)
@@ -474,6 +476,15 @@ fun clearDeletedMessages() {
         entry.put("t", timestampSec)
         entry.put("text", newText)
         arr.put(entry)
+        if (arr.length() > 11) {
+  val trimmed = org.json.JSONArray()
+  trimmed.put(arr.getJSONObject(0))
+  for (idx in (arr.length() - 10) until arr.length()) {
+    trimmed.put(arr.getJSONObject(idx))
+  }
+  preferences.edit().putString(key, trimmed.toString()).apply()
+  return
+        }
         preferences.edit().putString(key, arr.toString()).apply()
     }
 
@@ -486,7 +497,16 @@ fun clearDeletedMessages() {
         val key = "edit_hist_${dialogId}_$messageId"
         return preferences.contains(key)
     }
-    fun isGhostActive(): Boolean = ghostMode || ghostHideOnline || ghostHideStoryViews || ghostDontSendTyping
+    fun clearEditHistory() {
+  val editor = preferences.edit()
+  for (k in preferences.all.keys) {
+    if (k.startsWith("edit_hist_")) {
+      editor.remove(k)
+    }
+  }
+  editor.apply()
+    }
+    fun isGhostActive(): Boolean = ghostMode || ghostHideOnline || ghostHideStoryViews || ghostDontSendTyping || ghostDontReadContents
 var hideShareButton by BooleanPref(true)
 var showResultsBeforeVoting by BooleanPref(false)
 var showCopyPhotoButton by BooleanPref(true)
