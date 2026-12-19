@@ -14786,9 +14786,70 @@ public class MessagesController extends BaseController implements NotificationCe
             getMessagesStorage().createTaskForSecretChat(chat.id, time, time, 0, randomIds);
         }
     }
+    public void readMessageOnline(long dialogId, int maxId) {
+        if (dialogId == 0 || maxId <= 0 || DialogObject.isEncryptedDialog(dialogId)) {
+            return;
+        }
+        TLRPC.InputPeer inputPeer = getInputPeer(dialogId);
+        if (inputPeer == null) {
+            return;
+        }
+        TLObject req;
+        if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
+            TLRPC.TL_channels_readHistory request = new TLRPC.TL_channels_readHistory();
+            request.channel = getInputChannel(-dialogId);
+            if (request.channel == null) {
+                return;
+            }
+            request.max_id = maxId;
+            req = request;
+        } else {
+            TLRPC.TL_messages_readHistory request = new TLRPC.TL_messages_readHistory();
+            request.peer = inputPeer;
+            request.max_id = maxId;
+            req = request;
+        }
+        getConnectionsManager().sendRequest(req, (response, error) -> {
+            if (error == null) {
+                ExteraConfig.recordServerReadMaxId(dialogId, maxId);
+                AndroidUtilities.runOnUIThread(() -> {
+                    getNotificationCenter().postNotificationName(NotificationCenter.messagesRead, dialogId, maxId);
+                });
+            }
+        });
+    }
+    public void readContentOnline(MessageObject messageObject) {
+        if (messageObject == null || messageObject.getId() <= 0 || messageObject.messageOwner == null || messageObject.messageOwner.peer_id == null) {
+            return;
+        }
+        if (messageObject.messageOwner.peer_id.channel_id != 0) {
+            TLRPC.TL_channels_readMessageContents req = new TLRPC.TL_channels_readMessageContents();
+            req.channel = getInputChannel(messageObject.messageOwner.peer_id.channel_id);
+            if (req.channel == null) {
+                return;
+            }
+            req.id.add(messageObject.getId());
+            getConnectionsManager().sendRequest(req, (response, error) -> {});
+        } else {
+            TLRPC.TL_messages_readMessageContents req = new TLRPC.TL_messages_readMessageContents();
+            req.id.add(messageObject.getId());
+            getConnectionsManager().sendRequest(req, (response, error) -> {});
+        }
+    }
+
+
 
     private void completeReadTask(ReadTask task) {
-        if (ExteraConfig.getGhostMode() && !task.bypassGhost) {
+        boolean isGhostBot = false;
+        boolean isGhostChan = false;
+        if (task.dialogId > 0) {
+            TLRPC.User ghostUser = getUser(task.dialogId);
+            isGhostBot = ghostUser != null && ghostUser.bot;
+        } else if (task.dialogId < 0) {
+            TLRPC.Chat ghostChat = getChat(-task.dialogId);
+            isGhostChan = ghostChat != null && ChatObject.isChannel(ghostChat) && !ghostChat.megagroup;
+        }
+        if (!task.bypassGhost && ExteraConfig.shouldGhostHideRead(task.dialogId, isGhostBot, isGhostChan)) {
             return;
         }
         if (task.replyId != 0 && task.monoForumPeerId == 0) {
@@ -14822,6 +14883,7 @@ public class MessagesController extends BaseController implements NotificationCe
             }
             getConnectionsManager().sendRequest(req, (response, error) -> {
                 if (error == null) {
+                    ExteraConfig.recordServerReadMaxId(task.dialogId, task.maxId);
                     if (response instanceof TLRPC.TL_messages_affectedMessages) {
                         TLRPC.TL_messages_affectedMessages res = (TLRPC.TL_messages_affectedMessages) response;
                         processNewDifferenceParams(-1, res.pts, -1, res.pts_count);
