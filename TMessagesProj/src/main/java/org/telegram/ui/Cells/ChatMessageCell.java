@@ -16702,7 +16702,13 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         boolean isDeletedMsg = ExteraConfig.isMessageDeleted(currentMessageObject);
         setAlpha(isDeletedMsg && ExteraConfig.getTranslucentDeletedMessages() ? 0.55f : 1.0f);
         if (isDeletedMsg && ExteraConfig.getShowDeletedMark()) {
-            currentTimeString = new SpannableStringBuilder("🗑 ").append(currentTimeString);
+            SpannableStringBuilder mark = new SpannableStringBuilder("🗑 ");
+            int colorCode = ExteraConfig.getDeletedMarkColor();
+            if (colorCode != 0) {
+                int c = colorCode == 1 ? 0xFFFF3B30 : colorCode == 2 ? 0xFFFF6B35 : colorCode == 3 ? 0xFFE91E63 : colorCode == 4 ? 0xFF9C27B0 : 0xFF2196F3;
+                mark.setSpan(new android.text.style.ForegroundColorSpan(c), 0, mark.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            currentTimeString = mark.append(currentTimeString);
         }
         if (currentMessageObject.isStakedDice()) {
             currentTimeString = SpannableStringBuilder.valueOf(TextUtils.concat("💎", StarsIntroActivity.formatTON(currentMessageObject.getStakedDiceAmount()), "  ", currentTimeString));
