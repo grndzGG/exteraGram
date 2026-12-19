@@ -56,23 +56,23 @@ class CustomizationPreferencesActivity : BasePreferencesActivity() {
     }
 
     private fun getDeletedMarkColorName(): String = when (deletedMarkColor) {
-        1 -> getString(R.string.ColorRed)
-        2 -> getString(R.string.ColorOrange)
-        3 -> getString(R.string.ColorPink)
-        4 -> getString(R.string.ColorPurple)
-        5 -> getString(R.string.ColorBlue)
-        else -> getString(R.string.ColorDefault)
+        1 -> getString(R.string.AyuColorRed)
+        2 -> getString(R.string.AyuColorOrange)
+        3 -> getString(R.string.AyuColorPink)
+        4 -> getString(R.string.AyuColorPurple)
+        5 -> getString(R.string.AyuColorBlue)
+        else -> getString(R.string.AyuColorDefault)
     }
 
     private fun showDeletedMarkColorOptions(view: View) {
         ItemOptions.makeOptions(this, view).apply {
             val colors = listOf(
-                0 to R.string.ColorDefault,
-                1 to R.string.ColorRed,
-                2 to R.string.ColorOrange,
-                3 to R.string.ColorPink,
-                4 to R.string.ColorPurple,
-                5 to R.string.ColorBlue
+                0 to R.string.AyuColorDefault,
+                1 to R.string.AyuColorRed,
+                2 to R.string.AyuColorOrange,
+                3 to R.string.AyuColorPink,
+                4 to R.string.AyuColorPurple,
+                5 to R.string.AyuColorBlue
             )
             for ((code, strRes) in colors) {
                 add(0, getString(strRes)) {
