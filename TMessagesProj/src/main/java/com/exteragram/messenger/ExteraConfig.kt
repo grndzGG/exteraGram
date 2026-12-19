@@ -369,6 +369,11 @@ var showForwardsCount by BooleanPref(false)
   var suggestGhostForStories by BooleanPref(false)
   var saveDeletedMessages by BooleanPref(false)
   var saveEditedMessages by BooleanPref(false)
+    var spyPrivateChats by BooleanPref(true)
+    var spyGroups by BooleanPref(true)
+    var spyChannels by BooleanPref(true)
+    var spyMaxEditsPerMessage by IntegerPref(10)
+    var spyMaxDeletedEntries by IntegerPref(500)
 var translucentDeletedMessages by BooleanPref(true)
 var showDeletedMark by BooleanPref(true)
 var deletedMarkColor by IntegerPref(0)
@@ -501,10 +506,11 @@ fun clearDeletedMessages() {
         entry.put("t", timestampSec)
         entry.put("text", newText)
         arr.put(entry)
-        if (arr.length() > 11) {
+      val maxKeep = spyMaxEditsPerMessage.coerceAtLeast(2) + 1
+     if (arr.length() > maxKeep) {
   val trimmed = org.json.JSONArray()
   trimmed.put(arr.getJSONObject(0))
-  for (idx in (arr.length() - 10) until arr.length()) {
+  for (idx in (arr.length() - (maxKeep - 1)) until arr.length()) {
     trimmed.put(arr.getJSONObject(idx))
   }
   preferences.edit().putString(key, trimmed.toString()).apply()
@@ -531,7 +537,92 @@ fun clearDeletedMessages() {
   }
   editor.apply()
     }
-    fun isGhostActive(): Boolean = ghostMode || ghostHideOnline || ghostHideStoryViews || ghostDontSendTyping || ghostDontReadContents
+    private val spyExcludedSet: MutableSet<String> by lazy {
+        preferences.getStringSet("spy_excluded_dialogs", emptySet())?.toMutableSet() ?: mutableSetOf()
+    }
+
+    fun getSpyExcludedDialogs(): List<String> = synchronized(spyExcludedSet) {
+        spyExcludedSet.sorted()
+    }
+
+    fun addSpyExcludedDialog(rawId: String) {
+        val cleaned = rawId.trim()
+        if (cleaned.isEmpty()) return
+        synchronized(spyExcludedSet) {
+            if (spyExcludedSet.add(cleaned)) {
+                preferences.edit().putStringSet("spy_excluded_dialogs", HashSet(spyExcludedSet)).apply()
+            }
+        }
+    }
+
+    fun removeSpyExcludedDialog(rawId: String) {
+        synchronized(spyExcludedSet) {
+            if (spyExcludedSet.remove(rawId)) {
+                preferences.edit().putStringSet("spy_excluded_dialogs", HashSet(spyExcludedSet)).apply()
+            }
+        }
+    }
+
+    fun shouldSpyDialog(dialogId: Long, isChannel: Boolean): Boolean {
+        synchronized(spyExcludedSet) {
+            if (spyExcludedSet.contains(dialogId.toString()) || spyExcludedSet.contains(kotlin.math.abs(dialogId).toString())) {
+                return false
+            }
+        }
+        if (dialogId == 0L) return spyPrivateChats || spyGroups
+        if (dialogId > 0L) return spyPrivateChats
+        return if (isChannel) spyChannels else spyGroups
+    }
+
+    fun recordDeletedMessageSnapshot(dialogId: Long, messageId: Int, text: String, timestampSec: Int) {
+        if (text.isEmpty()) return
+        val maxEntries = spyMaxDeletedEntries.coerceAtLeast(50)
+        val raw = preferences.getString("spy_deleted_snapshots", null)
+        val arr = try {
+            if (raw.isNullOrEmpty()) org.json.JSONArray() else org.json.JSONArray(raw)
+        } catch (_: Exception) {
+            org.json.JSONArray()
+        }
+        val entry = org.json.JSONObject()
+        entry.put("d", dialogId)
+        entry.put("m", messageId)
+        entry.put("t", timestampSec)
+        entry.put("text", if (text.length > 2000) text.substring(0, 2000) else text)
+        arr.put(entry)
+        val finalArr = if (arr.length() > maxEntries) {
+            val trimmed = org.json.JSONArray()
+            for (idx in (arr.length() - maxEntries) until arr.length()) {
+                trimmed.put(arr.getJSONObject(idx))
+            }
+            trimmed
+        } else arr
+        preferences.edit().putString("spy_deleted_snapshots", finalArr.toString()).apply()
+    }
+
+    fun getDeletedSnapshotsRaw(): String? = preferences.getString("spy_deleted_snapshots", null)
+
+    fun clearDeletedSnapshots() {
+        preferences.edit().remove("spy_deleted_snapshots").apply()
+    }
+
+    fun getEditHistoryKeys(): List<String> = preferences.all.keys.filter { it.startsWith("edit_hist_") }
+
+    fun getSpyStorageStats(): Triple<Int, Int, Int> {
+        val delRaw = preferences.getString("spy_deleted_snapshots", null)
+        val delCount = try {
+            if (delRaw.isNullOrEmpty()) 0 else org.json.JSONArray(delRaw).length()
+        } catch (_: Exception) { 0 }
+        var editCount = 0
+        var bytes = (delRaw?.length ?: 0)
+        for ((k, v) in preferences.all) {
+            if (k.startsWith("edit_hist_") && v is String) {
+                editCount++
+                bytes += v.length
+            }
+        }
+        return Triple(delCount, editCount, (bytes / 1024).coerceAtLeast(0))
+    }
+fun isGhostActive(): Boolean = ghostMode || ghostHideOnline || ghostHideStoryViews || ghostDontSendTyping || ghostDontReadContents
 var hideShareButton by BooleanPref(true)
 var showResultsBeforeVoting by BooleanPref(false)
 var showCopyPhotoButton by BooleanPref(true)
