@@ -1461,10 +1461,10 @@
 <string name="ClearEditHistory">Очистить историю правок</string>
 <string name="ClearEditHistoryDone">История правок очищена.</string>
 <string name="DeletedMarkColor">Цвет метки удалёнок</string>
-<string name="ColorDefault">По умолчанию</string>
-<string name="ColorRed">Красный</string>
-<string name="ColorOrange">Оранжевый</string>
-<string name="ColorPink">Розовый</string>
-<string name="ColorPurple">Фиолетовый</string>
-<string name="ColorBlue">Синий</string>
+<string name="AyuColorDefault">По умолчанию</string>
+<string name="AyuColorRed">Красный</string>
+<string name="AyuColorOrange">Оранжевый</string>
+<string name="AyuColorPink">Розовый</string>
+<string name="AyuColorPurple">Фиолетовый</string>
+<string name="AyuColorBlue">Синий</string>
 </resources>
