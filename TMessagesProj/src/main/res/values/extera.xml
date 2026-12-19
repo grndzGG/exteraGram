@@ -1508,10 +1508,10 @@
  <string name="ClearEditHistory">Clear edit history</string>
 <string name="ClearEditHistoryDone">Edit history cleared.</string>
 <string name="DeletedMarkColor">Deleted mark color</string>
-<string name="ColorDefault">Default</string>
-<string name="ColorRed">Red</string>
-<string name="ColorOrange">Orange</string>
-<string name="ColorPink">Pink</string>
-<string name="ColorPurple">Purple</string>
-<string name="ColorBlue">Blue</string>
+<string name="AyuColorDefault">Default</string>
+<string name="AyuColorRed">Red</string>
+<string name="AyuColorOrange">Orange</string>
+<string name="AyuColorPink">Pink</string>
+<string name="AyuColorPurple">Purple</string>
+<string name="AyuColorBlue">Blue</string>
 </resources>
