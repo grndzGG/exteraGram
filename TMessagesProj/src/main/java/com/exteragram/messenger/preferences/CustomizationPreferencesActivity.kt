@@ -11,12 +11,15 @@ import org.telegram.messenger.R
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
 import java.util.ArrayList
+import com.exteragram.messenger.deletedMarkColor
+import org.telegram.ui.Components.ItemOptions
 
 class CustomizationPreferencesActivity : BasePreferencesActivity() {
 
     enum class CustomItem {
         TRANSLUCENT_DELETED,
         SHOW_DELETED_MARK,
+        DELETED_MARK_COLOR,
         LOCAL_PREMIUM,
         DISABLE_ADS,
         GHOST_STATUS_IN_DIALOGS;
@@ -30,7 +33,8 @@ class CustomizationPreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asHeader(getString(R.string.AyuCustomization)))
         items.add(uCheck(CustomItem.TRANSLUCENT_DELETED, getString(R.string.TranslucentDeletedMessages), translucentDeletedMessages, linkAlias = "translucentDeleted"))
         items.add(uCheck(CustomItem.SHOW_DELETED_MARK, getString(R.string.ShowDeletedMark), showDeletedMark, linkAlias = "showDeletedMark"))
-        items.add(UItem.asShadow())
+           items.add(uButton(CustomItem.DELETED_MARK_COLOR, getString(R.string.DeletedMarkColor), value = getDeletedMarkColorName(), linkAlias = "deletedMarkColor"))
+     items.add(UItem.asShadow())
 
         items.add(UItem.asHeader(getString(R.string.AyuUsefulFeatures)))
         items.add(uCheck(CustomItem.LOCAL_PREMIUM, getString(R.string.LocalPremium), localPremium, linkAlias = "localPremium"))
@@ -44,9 +48,41 @@ class CustomizationPreferencesActivity : BasePreferencesActivity() {
         when (CustomItem.entries[item.id - 1]) {
             CustomItem.TRANSLUCENT_DELETED -> toggleBooleanSettingAndRefresh(item) { translucentDeletedMessages = it }
             CustomItem.SHOW_DELETED_MARK -> toggleBooleanSettingAndRefresh(item) { showDeletedMark = it }
+            CustomItem.DELETED_MARK_COLOR -> showDeletedMarkColorOptions(view)
             CustomItem.LOCAL_PREMIUM -> toggleBooleanSettingAndRefresh(item) { localPremium = it }
             CustomItem.DISABLE_ADS -> toggleBooleanSettingAndRefresh(item) { disableAds = it }
             CustomItem.GHOST_STATUS_IN_DIALOGS -> toggleBooleanSettingAndRefresh(item) { ghostStatusInDialogs = it }
+        }
+    }
+
+    private fun getDeletedMarkColorName(): String = when (deletedMarkColor) {
+        1 -> getString(R.string.ColorRed)
+        2 -> getString(R.string.ColorOrange)
+        3 -> getString(R.string.ColorPink)
+        4 -> getString(R.string.ColorPurple)
+        5 -> getString(R.string.ColorBlue)
+        else -> getString(R.string.ColorDefault)
+    }
+
+    private fun showDeletedMarkColorOptions(view: View) {
+        ItemOptions.makeOptions(this, view).apply {
+            val colors = listOf(
+                0 to R.string.ColorDefault,
+                1 to R.string.ColorRed,
+                2 to R.string.ColorOrange,
+                3 to R.string.ColorPink,
+                4 to R.string.ColorPurple,
+                5 to R.string.ColorBlue
+            )
+            for ((code, strRes) in colors) {
+                add(0, getString(strRes)) {
+                    deletedMarkColor = code
+                    listView.adapter?.update(true)
+                }
+            }
+            setScrimViewBackground(listView.getClipBackground(view))
+            setDismissOnMoveOutside(true)
+            show()
         }
     }
 }
