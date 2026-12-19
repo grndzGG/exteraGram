@@ -383,14 +383,14 @@ private val messageFiltersList: MutableList<String> by lazy {
 }
 
 @Volatile
-private var compiledMessageFilters: List<Pair<String, Regex?>>? = null
+private var compiledMessageFilters: List<Pair<String, java.util.regex.Pattern?>>? = null
 
-private fun getCompiledFilters(): List<Pair<String, Regex?>> {
+private fun getCompiledFilters(): List<Pair<String, java.util.regex.Pattern?>> {
     compiledMessageFilters?.let { return it }
     val built = synchronized(messageFiltersList) {
         messageFiltersList.filter { it.isNotEmpty() }.map { p ->
             val regex = try {
-                Regex(p, RegexOption.IGNORE_CASE)
+                java.util.regex.Pattern.compile(p, java.util.regex.Pattern.CASE_INSENSITIVE or java.util.regex.Pattern.UNICODE_CASE)
             } catch (_: Exception) {
                 null
             }
@@ -438,12 +438,13 @@ fun isMessageFiltered(message: org.telegram.messenger.MessageObject?): Boolean {
     if (!enableMessageFilters || message == null || message.isOutOwner) return false
     val patterns = getCompiledFilters()
     if (patterns.isEmpty()) return false
-    val text = message.messageText?.toString() ?: message.messageOwner?.message ?: return false
+    val text = buildString { val mt = message.messageText; if (!mt.isNullOrEmpty()) append(mt).append('\n'); val cap = message.caption; if (!cap.isNullOrEmpty()) append(cap).append('\n'); val rawMsg = message.messageOwner?.message; if (!rawMsg.isNullOrEmpty()) append(rawMsg) }
     if (text.isEmpty()) return false
+        val lowerText = text.lowercase()
     for ((raw, regex) in patterns) {
         if (regex != null) {
-            if (regex.containsMatchIn(text)) return true
-        } else if (text.contains(raw, ignoreCase = true)) {
+            if (regex.matcher(text).find()) return true
+        } else if (lowerText.contains(raw.lowercase())) {
             return true
         }
     }
