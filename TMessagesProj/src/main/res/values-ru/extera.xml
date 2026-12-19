@@ -1467,4 +1467,24 @@
 <string name="AyuColorPink">Розовый</string>
 <string name="AyuColorPurple">Фиолетовый</string>
 <string name="AyuColorBlue">Синий</string>
+    <string name="SpyViewSaved">Просмотр сохранённого</string>
+    <string name="SpySaveIn">Где сохранять</string>
+    <string name="SpyPrivateChats">Личные чаты</string>
+    <string name="SpyGroups">Группы</string>
+    <string name="SpyChannels">Каналы</string>
+    <string name="SpyExceptions">Исключения по чатам</string>
+    <string name="SpyExceptionsEmpty">Нет исключений</string>
+    <string name="SpyAddException">ID чата или канала</string>
+    <string name="SpyLimits">Лимиты памяти</string>
+    <string name="SpyMaxEdits">Лимит правок на пост</string>
+    <string name="SpyMaxDeleted">Лимит удалённых записей</string>
+    <string name="SpyFilterAll">Все</string>
+    <string name="SpyFilterDeleted">Удалённые</string>
+    <string name="SpyFilterEdited">Изменённые</string>
+    <string name="SpyFilterChat">Чат / канал</string>
+    <string name="SpyAllChats">Все чаты</string>
+    <string name="SpyNoEntries">Пока ничего не сохранено</string>
+    <string name="SpyCopyText">Скопировать</string>
+    <string name="SpyCopied">Скопировано в буфер</string>
+    <string name="SpyUsageFormat">Сохранено: удалёнок %1$d, правок %2$d (~%3$d КБ)</string>
 </resources>
