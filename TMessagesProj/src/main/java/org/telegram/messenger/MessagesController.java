@@ -19134,7 +19134,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 dialogs_read_outbox_max.put(dialogId, Math.max(value, update.max_id));
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteMessages) {
                 TL_update.TL_updateDeleteMessages update = (TL_update.TL_updateDeleteMessages) baseUpdate;
-                if (!ExteraConfig.getSaveDeletedMessages()) {
+                if (!ExteraConfig.getSaveDeletedMessages() || !ExteraConfig.shouldSpyDialog(0, false)) {
                 if (deletedMessages == null) {
                     deletedMessages = new LongSparseArray<>();
                 }
@@ -19145,8 +19145,14 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
                 arrayList.addAll(update.messages);
                 } else {
+                    int nowTs = getConnectionsManager().getCurrentTime();
                     for (int a = 0; a < update.messages.size(); a++) {
-                        ExteraConfig.markMessageDeleted(0, update.messages.get(a));
+                        int mid = update.messages.get(a);
+                        ExteraConfig.markMessageDeleted(0, mid);
+                        TLRPC.Message oldMsg = getMessagesStorage().getMessage(0, mid);
+                        if (oldMsg != null && oldMsg.message != null && !oldMsg.message.isEmpty()) {
+                            ExteraConfig.recordDeletedMessageSnapshot(oldMsg.dialog_id, mid, oldMsg.message, nowTs);
+                        }
                     }
                 }
             } else if (baseUpdate instanceof TL_update.TL_updateDeleteQuickReplyMessages) {
@@ -19669,7 +19675,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 if (BuildVars.LOGS_ENABLED) {
                     FileLog.d(baseUpdate + " channelId = " + update.channel_id);
                 }
-                if (!ExteraConfig.getSaveDeletedMessages()) {
+                if (!ExteraConfig.getSaveDeletedMessages() || !ExteraConfig.shouldSpyDialog(-update.channel_id, true)) {
                 if (deletedMessages == null) {
                     deletedMessages = new LongSparseArray<>();
                 }
@@ -19682,8 +19688,14 @@ public class MessagesController extends BaseController implements NotificationCe
                 arrayList.addAll(update.messages);
                 } else {
                     long dId = -update.channel_id;
+                    int nowTs = getConnectionsManager().getCurrentTime();
                     for (int a = 0; a < update.messages.size(); a++) {
-                        ExteraConfig.markMessageDeleted(dId, update.messages.get(a));
+                        int mid = update.messages.get(a);
+                        ExteraConfig.markMessageDeleted(dId, mid);
+                        TLRPC.Message oldMsg = getMessagesStorage().getMessage(dId, mid);
+                        if (oldMsg != null && oldMsg.message != null && !oldMsg.message.isEmpty()) {
+                            ExteraConfig.recordDeletedMessageSnapshot(dId, mid, oldMsg.message, nowTs);
+                        }
                     }
                 }
             } else if (baseUpdate instanceof TL_update.TL_updateChannel) {
@@ -19806,7 +19818,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
 
                 MessageObject.getDialogId(message);
-                if (ExteraConfig.getSaveEditedMessages() && !message.out && message.message != null && !message.message.isEmpty()) {
+                if (ExteraConfig.getSaveEditedMessages() && !message.out && ExteraConfig.shouldSpyDialog(message.dialog_id, message.peer_id != null && message.peer_id.channel_id != 0) && message.message != null && !message.message.isEmpty()) {
                     TLRPC.Message oldMessage = getMessagesStorage().getMessage(message.dialog_id, message.id);
                     if (oldMessage != null && oldMessage.message != null && !oldMessage.message.isEmpty() && !oldMessage.message.equals(message.message)) {
                         int ts = message.edit_date != 0 ? message.edit_date : getConnectionsManager().getCurrentTime();
