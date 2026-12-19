@@ -388,9 +388,9 @@ private val messageFiltersList: MutableList<String> by lazy {
 }
 
 @Volatile
-private var compiledMessageFilters: List<Pair<String, java.util.regex.Pattern?>>? = null
+private var compiledMessageFilters: List<kotlin.Pair<String, java.util.regex.Pattern?>>? = null
 
-private fun getCompiledFilters(): List<Pair<String, java.util.regex.Pattern?>> {
+private fun getCompiledFilters(): List<kotlin.Pair<String, java.util.regex.Pattern?>> {
     compiledMessageFilters?.let { return it }
     val built = synchronized(messageFiltersList) {
         messageFiltersList.filter { it.isNotEmpty() }.map { p ->
