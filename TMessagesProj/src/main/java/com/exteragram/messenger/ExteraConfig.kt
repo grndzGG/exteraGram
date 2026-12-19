@@ -378,55 +378,78 @@ var ghostStatusInDialogs by BooleanPref(false)
 var enableMessageFilters by BooleanPref(false)
 
 private val messageFiltersList: MutableList<String> by lazy {
-val saved = preferences.getStringSet("ayu_message_filters", emptySet()) ?: emptySet()
-saved.sorted().toMutableList()
+    val saved = preferences.getStringSet("ayu_message_filters", emptySet()) ?: emptySet()
+    saved.sorted().toMutableList()
+}
+
+@Volatile
+private var compiledMessageFilters: List<Pair<String, Regex?>>? = null
+
+private fun getCompiledFilters(): List<Pair<String, Regex?>> {
+    compiledMessageFilters?.let { return it }
+    val built = synchronized(messageFiltersList) {
+        messageFiltersList.filter { it.isNotEmpty() }.map { p ->
+            val regex = try {
+                Regex(p, RegexOption.IGNORE_CASE)
+            } catch (_: Exception) {
+                null
+            }
+            p to regex
+        }
+    }
+    compiledMessageFilters = built
+    return built
 }
 
 fun getMessageFilters(): List<String> = synchronized(messageFiltersList) {
-ArrayList(messageFiltersList)
+    ArrayList(messageFiltersList)
 }
 
 fun addMessageFilter(pattern: String) {
-val trimmed = pattern.trim()
-if (trimmed.isEmpty()) return
-synchronized(messageFiltersList) {
-if (!messageFiltersList.contains(trimmed)) {
-messageFiltersList.add(trimmed)
-preferences.edit().putStringSet("ayu_message_filters", HashSet(messageFiltersList)).apply()
-}
-}
+    val trimmed = pattern.trim()
+    if (trimmed.isEmpty()) return
+    synchronized(messageFiltersList) {
+        if (!messageFiltersList.contains(trimmed)) {
+            messageFiltersList.add(trimmed)
+            compiledMessageFilters = null
+            preferences.edit().putStringSet("ayu_message_filters", HashSet(messageFiltersList)).apply()
+        }
+    }
 }
 
 fun removeMessageFilter(pattern: String) {
-synchronized(messageFiltersList) {
-if (messageFiltersList.remove(pattern)) {
-preferences.edit().putStringSet("ayu_message_filters", HashSet(messageFiltersList)).apply()
-}
-}
+    synchronized(messageFiltersList) {
+        if (messageFiltersList.remove(pattern)) {
+            compiledMessageFilters = null
+            preferences.edit().putStringSet("ayu_message_filters", HashSet(messageFiltersList)).apply()
+        }
+    }
 }
 
 fun clearMessageFilters() {
-synchronized(messageFiltersList) {
-messageFiltersList.clear()
-preferences.edit().remove("ayu_message_filters").apply()
-}
+    synchronized(messageFiltersList) {
+        messageFiltersList.clear()
+        compiledMessageFilters = null
+        preferences.edit().remove("ayu_message_filters").apply()
+    }
 }
 
 fun isMessageFiltered(message: org.telegram.messenger.MessageObject?): Boolean {
-if (!enableMessageFilters || message == null || message.isOutOwner) return false
-val text = message.messageText?.toString() ?: message.messageOwner?.message ?: return false
-if (text.isEmpty()) return false
-val patterns = synchronized(messageFiltersList) { ArrayList(messageFiltersList) }
-for (p in patterns) {
-if (p.isEmpty()) continue
-try {
-if (Regex(p, RegexOption.IGNORE_CASE).containsMatchIn(text)) return true
-} catch (_: Exception) {
-if (text.contains(p, ignoreCase = true)) return true
+    if (!enableMessageFilters || message == null || message.isOutOwner) return false
+    val patterns = getCompiledFilters()
+    if (patterns.isEmpty()) return false
+    val text = message.messageText?.toString() ?: message.messageOwner?.message ?: return false
+    if (text.isEmpty()) return false
+    for ((raw, regex) in patterns) {
+        if (regex != null) {
+            if (regex.containsMatchIn(text)) return true
+        } else if (text.contains(raw, ignoreCase = true)) {
+            return true
+        }
+    }
+    return false
 }
-}
-return false
-}
+
 
 private val deletedMessagesCache: MutableSet<String> by lazy {
     preferences.getStringSet("deleted_messages_set", emptySet())?.toMutableSet() ?: mutableSetOf()
@@ -443,6 +466,7 @@ fun markMessageDeleted(dialogId: Long, messageId: Int) {
 
 fun isMessageDeleted(message: org.telegram.messenger.MessageObject?): Boolean {
     if (message == null) return false
+    if (deletedMessagesCache.isEmpty()) return false
     val key = "${message.dialogId}_${message.id}"
     val zeroKey = "0_${message.id}"
     synchronized(deletedMessagesCache) {
