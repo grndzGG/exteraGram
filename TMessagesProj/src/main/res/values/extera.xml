@@ -1534,4 +1534,21 @@
     <string name="SpyCopyText">Copy</string>
     <string name="SpyCopied">Copied to clipboard</string>
     <string name="SpyUsageFormat">Saved: deleted %1$d, edited %2$d (~%3$d KB)</string>
+    <string name="GhostReadMark">Local-read mark</string>
+    <string name="GhostReadMarkInfo">Show 👻 on incoming messages read locally but not on the server.</string>
+    <string name="GhostApplyIn">Don\'t read in</string>
+    <string name="GhostPrivateChats">Private chats</string>
+    <string name="GhostGroups">Groups</string>
+    <string name="GhostChannels">Channels</string>
+    <string name="GhostBots">Bots</string>
+    <string name="GhostAlwaysRead">Always read online</string>
+    <string name="GhostNeverRead">Always keep unread</string>
+    <string name="GhostRuleDefault">Default</string>
+    <string name="GhostAddException">Add chat</string>
+    <string name="GhostExceptionsEmpty">No exceptions</string>
+    <string name="GhostReadUpToOnline">Read up to here online</string>
+    <string name="GhostReadContentOnline">Mark listened online</string>
+    <string name="GhostReadOnlineDone">Marked as read online</string>
+    <string name="GhostStatusLocal">Local only</string>
+    <string name="GhostStatusOnline">Read online</string>
 </resources>
