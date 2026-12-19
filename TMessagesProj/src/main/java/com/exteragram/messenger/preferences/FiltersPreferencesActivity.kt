@@ -64,8 +64,16 @@ class FiltersPreferencesActivity : BasePreferencesActivity() {
             FilterItem.ENABLE_FILTERS -> toggleBooleanSettingAndRefresh(item) { enableMessageFilters = it }
             FilterItem.ADD_FILTER -> showAddFilterDialog()
             FilterItem.CLEAR_FILTERS -> {
-                clearMessageFilters()
+                val ctx = parentActivity ?: return
+                AlertDialog.Builder(ctx).apply {
+                    setTitle(getString(R.string.ClearFilters))
+                    setMessage(getString(R.string.AreYouSure))
+                    setPositiveButton(getString(R.string.Clear)) { _, _ ->
+                        clearMessageFilters()
                 listView.adapter?.update(true)
+                    }
+                setNegativeButton(getString(R.string.Cancel), null)
+                }.create().also { showDialog(it) }
             }
             else -> {}
         }
