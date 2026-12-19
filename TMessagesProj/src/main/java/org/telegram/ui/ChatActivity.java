@@ -22994,6 +22994,15 @@ public class ChatActivity extends BaseFragment implements
             postponedScrollToLastMessageQueryIndex = 0;
         }
         ArrayList<MessageObject> messArr = (ArrayList<MessageObject>) args[2];
+        if (ExteraConfig.getEnableMessageFilters() && messArr != null) {
+    ArrayList<MessageObject> filtered = new ArrayList<>(messArr.size());
+    for (int i = 0; i < messArr.size(); i++) {
+        if (!ExteraConfig.isMessageFiltered(messArr.get(i))) {
+            filtered.add(messArr.get(i));
+        }
+    }
+    messArr = filtered;
+}
         layOutWidgetsForSideMenu(messArr);
 
         boolean universalNotify = false;
@@ -24471,6 +24480,15 @@ public class ChatActivity extends BaseFragment implements
                 if (!scheduled) {
                     invalidatePaidMessagesPriceOnIncoming(arr);
                 }
+                if (ExteraConfig.getEnableMessageFilters() && arr != null) {
+    ArrayList<MessageObject> filtered = new ArrayList<>(arr.size());
+    for (int i = 0; i < arr.size(); i++) {
+        if (!ExteraConfig.isMessageFiltered(arr.get(i))) {
+            filtered.add(arr.get(i));
+        }
+    }
+    arr = filtered;
+}
                 processNewMessages(arr);
             } else if (ChatObject.isChannel(currentChat) && !currentChat.megagroup && chatInfo != null && did == -chatInfo.linked_chat_id) {
                 for (int a = 0, N = arr.size(); a < N; a++) {
@@ -34915,7 +34933,35 @@ public class ChatActivity extends BaseFragment implements
                         } else {
                             cell.setVisibility(View.GONE);
                         }
-                    } else if (option == OPTION_DETAILS) {
+                    } else if (option == 9991) {
+    cell.setOnClickListener(view -> {
+        closeMenu();
+        if (selectedObject == null || getParentActivity() == null) {
+            return;
+        }
+        String raw = ExteraConfig.getMessageEditHistory(selectedObject.getDialogId(), selectedObject.getId());
+        if (raw != null) {
+            try {
+                org.json.JSONArray arr = new org.json.JSONArray(raw);
+                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd.MM.yyyy HH:mm:ss", java.util.Locale.getDefault());
+                StringBuilder sb = new StringBuilder();
+                for (int h = arr.length() - 1; h >= 0; h--) {
+                    org.json.JSONObject obj = arr.getJSONObject(h);
+                    long t = obj.optLong("t", 0);
+                    String label = (h == 0 && t == 0) ? "Исходное сообщение" : sdf.format(new java.util.Date(t * 1000L));
+                    if (h == arr.length() - 1) label += " (текущее)";
+                    sb.append("• ").append(label).append("\n")
+                      .append(obj.optString("text", "")).append("\n\n");
+                }
+                new org.telegram.ui.ActionBar.AlertDialog.Builder(getParentActivity())
+                        .setTitle("История изменений")
+                        .setMessage(sb.toString().trim())
+                        .setPositiveButton("Закрыть", null)
+                        .show();
+            } catch (Exception ignored) {}
+        }
+    });
+} else if (option == OPTION_DETAILS) {
                         MessageDetailsPopupWrapper messageDetailsPopup = new MessageDetailsPopupWrapper(ChatActivity.this, popupLayout.getSwipeBack(), selectedObject, getResourceProvider()) {
                             @Override
                             protected void copy(String text) {
@@ -50171,6 +50217,11 @@ public class ChatActivity extends BaseFragment implements
                 options.add(OPTION_DETAILS);
                 icons.add(R.drawable.msg_info);
             }
+            if (ExteraConfig.hasMessageEditHistory(selectedObject.getDialogId(), selectedObject.getId())) {
+    items.add("История изменений");
+    options.add(9991);
+    icons.add(R.drawable.msg_discuss);
+}
             if (pluginsContextMenuItems != null && !pluginsContextMenuItems.isEmpty()) {
                 items.add(LocaleController.getString(R.string.Plugins));
                 options.add(OPTION_PLUGINS_ITEMS);
