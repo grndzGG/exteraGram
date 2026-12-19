@@ -1487,4 +1487,21 @@
     <string name="SpyCopyText">Скопировать</string>
     <string name="SpyCopied">Скопировано в буфер</string>
     <string name="SpyUsageFormat">Сохранено: удалёнок %1$d, правок %2$d (~%3$d КБ)</string>
+    <string name="GhostReadMark">Метка «локально»</string>
+    <string name="GhostReadMarkInfo">Показывать 👻 у входящих сообщений, прочитанных только локально (не на сервере).</string>
+    <string name="GhostApplyIn">Не читать в</string>
+    <string name="GhostPrivateChats">Личные чаты</string>
+    <string name="GhostGroups">Группы</string>
+    <string name="GhostChannels">Каналы</string>
+    <string name="GhostBots">Боты</string>
+    <string name="GhostAlwaysRead">Всегда читать онлайн</string>
+    <string name="GhostNeverRead">Всегда НЕ читать</string>
+    <string name="GhostRuleDefault">По умолчанию</string>
+    <string name="GhostAddException">Добавить чат</string>
+    <string name="GhostExceptionsEmpty">Нет исключений</string>
+    <string name="GhostReadUpToOnline">Прочитать до сюда онлайн</string>
+    <string name="GhostReadContentOnline">Отметить прослушанным онлайн</string>
+    <string name="GhostReadOnlineDone">Прочитано онлайн</string>
+    <string name="GhostStatusLocal">Только локально</string>
+    <string name="GhostStatusOnline">Прочитано онлайн</string>
 </resources>
