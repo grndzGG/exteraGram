@@ -1,7 +1,6 @@
 package com.exteragram.messenger.preferences
 
 import android.view.View
-import com.exteragram.messenger.ExteraConfig
 import com.exteragram.messenger.getDeletedSnapshotsRaw
 import com.exteragram.messenger.getEditHistoryKeys
 import com.exteragram.messenger.getMessageEditHistory
@@ -129,7 +128,7 @@ class SpySavedViewerActivity : BasePreferencesActivity() {
             val title = "$badge ${resolveDialogName(entry.dialogId)}"
             val preview = entry.text.replace('\n', ' ').let { if (it.length > 70) it.substring(0, 70) + "…" else it }
             val sub = if (whenStr.isNotEmpty()) "$whenStr · $preview" else preview
-            items.add(uButton(100 + idx, title, sub = sub))
+            items.add(uButton(100 + idx, title, subtext = sub))
         }
         items.add(UItem.asShadow())
     }
