@@ -363,6 +363,11 @@ var showForwardsCount by BooleanPref(false)
   var ghostHideStoryViews by BooleanPref(false)
   var ghostDontSendTyping by BooleanPref(false)
   var ghostDontReadContents by BooleanPref(false)
+    var ghostReadPrivateChats by BooleanPref(true)
+    var ghostReadGroups by BooleanPref(true)
+    var ghostReadChannels by BooleanPref(true)
+    var ghostReadBots by BooleanPref(true)
+    var showLocalReadMark by BooleanPref(true)
   var markReadAfterAction by BooleanPref(true)
   var useScheduledMessages by BooleanPref(false)
   var sendWithoutSound by IntegerPref(0)
@@ -622,7 +627,116 @@ fun clearDeletedMessages() {
         }
         return Triple(delCount, editCount, (bytes / 1024).coerceAtLeast(0))
     }
-fun isGhostActive(): Boolean = ghostMode || ghostHideOnline || ghostHideStoryViews || ghostDontSendTyping || ghostDontReadContents
+private val ghostAlwaysReadSet: MutableSet<String> by lazy {
+        preferences.getStringSet("ghost_always_read_dialogs", emptySet())?.toMutableSet() ?: mutableSetOf()
+    }
+
+    private val ghostNeverReadSet: MutableSet<String> by lazy {
+        preferences.getStringSet("ghost_never_read_dialogs", emptySet())?.toMutableSet() ?: mutableSetOf()
+    }
+
+    fun getGhostAlwaysReadDialogs(): List<String> = synchronized(ghostAlwaysReadSet) {
+        ghostAlwaysReadSet.sorted()
+    }
+
+    fun getGhostNeverReadDialogs(): List<String> = synchronized(ghostNeverReadSet) {
+        ghostNeverReadSet.sorted()
+    }
+
+    fun getGhostDialogRule(dialogId: Long): Int {
+        val idStr = dialogId.toString()
+        val absStr = kotlin.math.abs(dialogId).toString()
+        synchronized(ghostNeverReadSet) {
+            if (ghostNeverReadSet.contains(idStr) || ghostNeverReadSet.contains(absStr)) return 2
+        }
+        synchronized(ghostAlwaysReadSet) {
+            if (ghostAlwaysReadSet.contains(idStr) || ghostAlwaysReadSet.contains(absStr)) return 1
+        }
+        return 0
+    }
+
+    fun setGhostDialogRuleRaw(rawId: String, rule: Int) {
+        val cleaned = rawId.trim()
+        if (cleaned.isEmpty()) return
+        val absCleaned = cleaned.removePrefix("-")
+        synchronized(ghostAlwaysReadSet) {
+            ghostAlwaysReadSet.remove(cleaned)
+            ghostAlwaysReadSet.remove(absCleaned)
+            ghostAlwaysReadSet.remove("-$absCleaned")
+            if (rule == 1) ghostAlwaysReadSet.add(cleaned)
+            preferences.edit().putStringSet("ghost_always_read_dialogs", HashSet(ghostAlwaysReadSet)).apply()
+        }
+        synchronized(ghostNeverReadSet) {
+            ghostNeverReadSet.remove(cleaned)
+            ghostNeverReadSet.remove(absCleaned)
+            ghostNeverReadSet.remove("-$absCleaned")
+            if (rule == 2) ghostNeverReadSet.add(cleaned)
+            preferences.edit().putStringSet("ghost_never_read_dialogs", HashSet(ghostNeverReadSet)).apply()
+        }
+    }
+
+    fun setGhostDialogRule(dialogId: Long, rule: Int) {
+        setGhostDialogRuleRaw(dialogId.toString(), rule)
+    }
+
+    fun shouldGhostHideRead(dialogId: Long, isBot: Boolean, isChannel: Boolean): Boolean {
+        val rule = getGhostDialogRule(dialogId)
+        if (rule == 2) return true
+        if (rule == 1) return false
+        if (!ghostMode) return false
+        if (dialogId > 0L) return if (isBot) ghostReadBots else ghostReadPrivateChats
+        if (dialogId < 0L) return if (isChannel) ghostReadChannels else ghostReadGroups
+        return ghostMode
+    }
+
+    private val serverReadMap: MutableMap<String, Int> by lazy {
+        val map = mutableMapOf<String, Int>()
+        val raw = preferences.getString("ghost_server_read_map", null)
+        if (!raw.isNullOrEmpty()) {
+            try {
+                val obj = org.json.JSONObject(raw)
+                val keys = obj.keys()
+                while (keys.hasNext()) {
+                    val k = keys.next()
+                    map[k] = obj.optInt(k, 0)
+                }
+            } catch (_: Exception) {}
+        }
+        map
+    }
+
+    fun recordServerReadMaxId(dialogId: Long, maxId: Int) {
+        if (dialogId == 0L || maxId <= 0) return
+        val key = dialogId.toString()
+        synchronized(serverReadMap) {
+            val prev = serverReadMap[key] ?: 0
+            if (maxId <= prev) return
+            serverReadMap[key] = maxId
+            if (serverReadMap.size > 500) {
+                val firstKey = serverReadMap.keys.firstOrNull()
+                if (firstKey != null) serverReadMap.remove(firstKey)
+            }
+            val obj = org.json.JSONObject()
+            for ((k, v) in serverReadMap) obj.put(k, v)
+            preferences.edit().putString("ghost_server_read_map", obj.toString()).apply()
+        }
+    }
+
+    fun getServerReadMaxId(dialogId: Long): Int {
+        if (dialogId == 0L) return 0
+        synchronized(serverReadMap) {
+            return serverReadMap[dialogId.toString()] ?: 0
+        }
+    }
+
+    fun isMessageReadOnlyLocally(dialogId: Long, messageId: Int, isOut: Boolean): Boolean {
+        if (isOut || messageId <= 0 || dialogId == 0L || !showLocalReadMark) return false
+        if (!ghostMode && getGhostDialogRule(dialogId) != 2) return false
+        val serverMax = getServerReadMaxId(dialogId)
+        return serverMax > 0 && messageId > serverMax
+    }
+
+    fun isGhostActive(): Boolean = ghostMode || ghostHideOnline || ghostHideStoryViews || ghostDontSendTyping || ghostDontReadContents
 var hideShareButton by BooleanPref(true)
 var showResultsBeforeVoting by BooleanPref(false)
 var showCopyPhotoButton by BooleanPref(true)
