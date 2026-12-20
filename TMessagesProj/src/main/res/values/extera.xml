@@ -1551,4 +1551,6 @@
     <string name="GhostReadOnlineDone">Marked as read online</string>
     <string name="GhostStatusLocal">Local only</string>
     <string name="GhostStatusOnline">Read online</string>
+    <string name="SaveLocalOnlineStatus">Local online history</string>
+    <string name="SaveLocalOnlineStatusInfo">Remembers when the client last caught a user online (shown when status is hidden).</string>
 </resources>

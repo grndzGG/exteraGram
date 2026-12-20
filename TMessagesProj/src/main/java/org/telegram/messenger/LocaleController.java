@@ -3234,6 +3234,22 @@ public class LocaleController {
                 user.status.expires = user.status.by_me ? -1002 : -102;
             }
         }
+        if (user != null && user.status != null && com.exteragram.messenger.ExteraConfig.getSaveLocalOnlineStatus()) {
+            int nowSec = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
+            if (user.status.expires > nowSec) {
+                com.exteragram.messenger.ExteraConfig.recordUserOnline(user.id, nowSec);
+            } else if (user.status.expires == -100 || user.status.expires == -101 || user.status.expires == -102 || user.status.expires == -1000 || user.status.expires == -1001 || user.status.expires == -1002) {
+                int localSeen = com.exteragram.messenger.ExteraConfig.getLocalUserOnline(user.id);
+                if (localSeen > 0) {
+                    java.util.Calendar calNow = java.util.Calendar.getInstance();
+                    java.util.Calendar calSeen = java.util.Calendar.getInstance();
+                    calSeen.setTimeInMillis((long) localSeen * 1000L);
+                    String fmt = (calNow.get(java.util.Calendar.YEAR) == calSeen.get(java.util.Calendar.YEAR) && calNow.get(java.util.Calendar.DAY_OF_YEAR) == calSeen.get(java.util.Calendar.DAY_OF_YEAR)) ? "HH:mm" : "dd.MM HH:mm";
+                    String timeStr = new java.text.SimpleDateFormat(fmt, java.util.Locale.getDefault()).format(calSeen.getTime());
+                    return "\u0432 \u0441\u0435\u0442\u0438 \u2248 " + timeStr;
+                }
+            }
+        }
         if (user != null && user.status != null && user.status.expires <= 0) {
             if (MessagesController.getInstance(currentAccount).onlinePrivacy.containsKey(user.id)) {
                 if (isOnline != null) {

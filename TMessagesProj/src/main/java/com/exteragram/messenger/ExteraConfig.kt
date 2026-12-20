@@ -368,6 +368,7 @@ var showForwardsCount by BooleanPref(false)
     var ghostReadChannels by BooleanPref(true)
     var ghostReadBots by BooleanPref(true)
     var showLocalReadMark by BooleanPref(true)
+var saveLocalOnlineStatus by BooleanPref(true)
   var markReadAfterAction by BooleanPref(true)
   var useScheduledMessages by BooleanPref(false)
   var sendWithoutSound by IntegerPref(0)
@@ -736,7 +737,46 @@ private val ghostAlwaysReadSet: MutableSet<String> by lazy {
         return serverMax > 0 && messageId > serverMax
     }
 
-    fun isGhostActive(): Boolean = ghostMode || ghostHideOnline || ghostHideStoryViews || ghostDontSendTyping || ghostDontReadContents
+    private val localOnlineMap: MutableMap<String, Int> by lazy {
+    val map = mutableMapOf<String, Int>()
+    val raw = preferences.getString("local_online_status_map", null)
+    if (!raw.isNullOrEmpty()) {
+        try {
+            val obj = org.json.JSONObject(raw)
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                map[k] = obj.optInt(k, 0)
+            }
+        } catch (_: Exception) {}
+    }
+    map
+}
+
+fun recordUserOnline(userId: Long, timestampSec: Int) {
+    if (!saveLocalOnlineStatus || userId <= 0L || timestampSec <= 0) return
+    val key = userId.toString()
+    synchronized(localOnlineMap) {
+        val prev = localOnlineMap[key] ?: 0
+        if (timestampSec - prev < 30) return
+        localOnlineMap[key] = timestampSec
+        if (localOnlineMap.size > 500) {
+            val first = localOnlineMap.keys.firstOrNull()
+            if (first != null) localOnlineMap.remove(first)
+        }
+        val obj = org.json.JSONObject()
+        for ((k, v) in localOnlineMap) obj.put(k, v)
+        preferences.edit().putString("local_online_status_map", obj.toString()).apply()
+    }
+}
+
+fun getLocalUserOnline(userId: Long): Int {
+    if (!saveLocalOnlineStatus || userId <= 0L) return 0
+    synchronized(localOnlineMap) {
+        return localOnlineMap[userId.toString()] ?: 0
+    }
+}
+fun isGhostActive(): Boolean = ghostMode || ghostHideOnline || ghostHideStoryViews || ghostDontSendTyping || ghostDontReadContents
 var hideShareButton by BooleanPref(true)
 var showResultsBeforeVoting by BooleanPref(false)
 var showCopyPhotoButton by BooleanPref(true)
