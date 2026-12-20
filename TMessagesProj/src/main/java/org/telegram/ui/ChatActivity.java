@@ -50237,6 +50237,7 @@ public class ChatActivity extends BaseFragment implements
     items.add("История изменений");
     options.add(9991);
     icons.add(R.drawable.msg_discuss);
+}
             if (selectedObject != null && !selectedObject.isOut() && selectedObject.getId() > 0) {
                 items.add(LocaleController.getString(R.string.GhostReadUpToOnline));
                 options.add(9992);
@@ -50247,7 +50248,6 @@ public class ChatActivity extends BaseFragment implements
                     icons.add(R.drawable.msg_played);
                 }
             }
-}
             if (pluginsContextMenuItems != null && !pluginsContextMenuItems.isEmpty()) {
                 items.add(LocaleController.getString(R.string.Plugins));
                 options.add(OPTION_PLUGINS_ITEMS);
