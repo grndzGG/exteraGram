@@ -34961,7 +34961,23 @@ public class ChatActivity extends BaseFragment implements
             } catch (Exception ignored) {}
         }
     });
-} else if (option == OPTION_DETAILS) {
+} else if (option == 9992) {
+            cell.setOnClickListener(view -> {
+                closeMenu();
+                if (selectedObject != null) {
+                    getMessagesController().readMessageOnline(dialog_id, selectedObject.getId());
+                    BulletinFactory.of(ChatActivity.this).createSimpleBulletin(R.raw.done, LocaleController.getString(R.string.GhostReadOnlineDone)).show();
+                }
+            });
+        } else if (option == 9993) {
+            cell.setOnClickListener(view -> {
+                closeMenu();
+                if (selectedObject != null) {
+                    getMessagesController().readContentOnline(selectedObject);
+                    BulletinFactory.of(ChatActivity.this).createSimpleBulletin(R.raw.done, LocaleController.getString(R.string.GhostReadOnlineDone)).show();
+                }
+            });
+        } else if (option == OPTION_DETAILS) {
                         MessageDetailsPopupWrapper messageDetailsPopup = new MessageDetailsPopupWrapper(ChatActivity.this, popupLayout.getSwipeBack(), selectedObject, getResourceProvider()) {
                             @Override
                             protected void copy(String text) {
@@ -50221,6 +50237,16 @@ public class ChatActivity extends BaseFragment implements
     items.add("История изменений");
     options.add(9991);
     icons.add(R.drawable.msg_discuss);
+            if (selectedObject != null && !selectedObject.isOut() && selectedObject.getId() > 0) {
+                items.add(LocaleController.getString(R.string.GhostReadUpToOnline));
+                options.add(9992);
+                icons.add(R.drawable.msg_markread);
+                if (selectedObject.isVoice() || selectedObject.isRoundVideo()) {
+                    items.add(LocaleController.getString(R.string.GhostReadContentOnline));
+                    options.add(9993);
+                    icons.add(R.drawable.msg_played);
+                }
+            }
 }
             if (pluginsContextMenuItems != null && !pluginsContextMenuItems.isEmpty()) {
                 items.add(LocaleController.getString(R.string.Plugins));
