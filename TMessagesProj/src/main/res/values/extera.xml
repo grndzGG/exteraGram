@@ -1553,4 +1553,11 @@
     <string name="GhostStatusOnline">Read online</string>
     <string name="SaveLocalOnlineStatus">Local online history</string>
     <string name="SaveLocalOnlineStatusInfo">Remembers when the client last caught a user online (shown when status is hidden).</string>
+    <string name="SpyOnlineJournal">Online journal</string>
+    <string name="SpyOnlineJournalEmpty">No activity recorded yet</string>
+    <string name="SpyOnlineJournalClear">Clear online journal</string>
+    <string name="SpyOnlineJournalCleared">Online journal cleared</string>
+    <string name="SpyOnlineTypeOnline">Online</string>
+    <string name="SpyOnlineTypeTyping">Typing</string>
+    <string name="SpyOnlineTypeMessage">Messaged</string>
 </resources>

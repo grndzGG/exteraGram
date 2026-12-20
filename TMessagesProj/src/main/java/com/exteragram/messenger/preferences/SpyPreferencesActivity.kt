@@ -35,6 +35,8 @@ class SpyPreferencesActivity : BasePreferencesActivity() {
         SAVE_DELETED_MESSAGES,
         SAVE_EDITED_MESSAGES,
         VIEW_SAVED,
+        SAVE_LOCAL_ONLINE,
+        ONLINE_JOURNAL,
         PRIVATE_CHATS,
         GROUPS,
         CHANNELS,
@@ -71,6 +73,8 @@ class SpyPreferencesActivity : BasePreferencesActivity() {
         items.add(uCheck(SpyItem.SAVE_DELETED_MESSAGES, getString(R.string.SaveDeletedMessages), saveDeletedMessages, getString(R.string.SaveDeletedMessagesInfo), linkAlias = "saveDeletedMessages"))
         items.add(uCheck(SpyItem.SAVE_EDITED_MESSAGES, getString(R.string.SaveEditedMessages), saveEditedMessages, getString(R.string.SaveEditedMessagesInfo), linkAlias = "saveEditedMessages"))
         items.add(uButton(SpyItem.VIEW_SAVED, getString(R.string.SpyViewSaved), R.drawable.msg_data, linkAlias = "spyViewSaved"))
+        items.add(uCheck(SpyItem.SAVE_LOCAL_ONLINE, getString(R.string.SaveLocalOnlineStatus), com.exteragram.messenger.saveLocalOnlineStatus, getString(R.string.SaveLocalOnlineStatusInfo), linkAlias = "saveLocalOnlineStatus"))
+        items.add(uButton(SpyItem.ONLINE_JOURNAL, getString(R.string.SpyOnlineJournal), R.drawable.msg_info, value = "${com.exteragram.messenger.getOnlineJournalCount()}", linkAlias = "spyOnlineJournal"))
         items.add(UItem.asShadow(formatString(R.string.SpyUsageFormat, delCount, editCount, kb)))
 
         items.add(UItem.asHeader(getString(R.string.SpySaveIn)))
@@ -113,6 +117,8 @@ class SpyPreferencesActivity : BasePreferencesActivity() {
             SpyItem.SAVE_DELETED_MESSAGES -> toggleBooleanSettingAndRefresh(item) { saveDeletedMessages = it }
             SpyItem.SAVE_EDITED_MESSAGES -> toggleBooleanSettingAndRefresh(item) { saveEditedMessages = it }
             SpyItem.VIEW_SAVED -> presentFragment(SpySavedViewerActivity())
+            SpyItem.SAVE_LOCAL_ONLINE -> toggleBooleanSettingAndRefresh(item) { com.exteragram.messenger.saveLocalOnlineStatus = it }
+            SpyItem.ONLINE_JOURNAL -> presentFragment(SpyOnlineHistoryActivity())
             SpyItem.PRIVATE_CHATS -> toggleBooleanSettingAndRefresh(item) { spyPrivateChats = it }
             SpyItem.GROUPS -> toggleBooleanSettingAndRefresh(item) { spyGroups = it }
             SpyItem.CHANNELS -> toggleBooleanSettingAndRefresh(item) { spyChannels = it }

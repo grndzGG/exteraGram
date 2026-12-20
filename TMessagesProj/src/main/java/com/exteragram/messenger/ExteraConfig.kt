@@ -776,6 +776,102 @@ fun getLocalUserOnline(userId: Long): Int {
         return localOnlineMap[userId.toString()] ?: 0
     }
 }
+private var lastOnlineFlushMs: Long = 0L
+private val onlineJournalMap: MutableMap<String, MutableList<String>> by lazy {
+    val map = mutableMapOf<String, MutableList<String>>()
+    val raw = preferences.getString("local_online_journal_v1", null)
+    if (!raw.isNullOrEmpty()) {
+        try {
+            val obj = org.json.JSONObject(raw)
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                val arr = obj.optJSONArray(k) ?: continue
+                val list = mutableListOf<String>()
+                for (i in 0 until arr.length()) {
+                    val s = arr.optString(i, "")
+                    if (s.isNotEmpty()) list.add(s)
+                }
+                if (list.isNotEmpty()) map[k] = list
+            }
+        } catch (_: Exception) {}
+    }
+    map
+}
+
+fun recordUserActivity(userId: Long, timestampSec: Int, type: String) {
+    if (!saveLocalOnlineStatus || userId <= 0L || timestampSec <= 0) return
+    val key = userId.toString()
+    val minGapSec = if (type == "o") 180 else 60
+    val nowMs = System.currentTimeMillis()
+    var shouldFlush = false
+    synchronized(onlineJournalMap) {
+        val list = onlineJournalMap.getOrPut(key) { mutableListOf() }
+        if (list.isNotEmpty()) {
+            val lastParts = list[0].split(":")
+            val lastTs = lastParts.getOrNull(0)?.toIntOrNull() ?: 0
+            val lastType = lastParts.getOrNull(1) ?: "o"
+            if (timestampSec - lastTs < minGapSec && (type == lastType || type == "o")) return
+        }
+        list.add(0, "$timestampSec:$type")
+        while (list.size > 40) list.removeAt(list.size - 1)
+        if (onlineJournalMap.size > 300) {
+            val oldestKey = onlineJournalMap.entries.minByOrNull { e ->
+                e.value.firstOrNull()?.substringBefore(":")?.toIntOrNull() ?: 0
+            }?.key
+            if (oldestKey != null && oldestKey != key) onlineJournalMap.remove(oldestKey)
+        }
+        if (nowMs - lastOnlineFlushMs >= 30000L) {
+            lastOnlineFlushMs = nowMs
+            shouldFlush = true
+        }
+    }
+    if (shouldFlush) {
+        flushOnlineJournal()
+    }
+    recordUserOnline(userId, timestampSec)
+}
+
+fun flushOnlineJournal() {
+    val json = synchronized(onlineJournalMap) {
+        val obj = org.json.JSONObject()
+        for ((k, v) in onlineJournalMap) {
+            val arr = org.json.JSONArray()
+            for (item in v) arr.put(item)
+            obj.put(k, arr)
+        }
+        obj.toString()
+    }
+    preferences.edit().putString("local_online_journal_v1", json).apply()
+}
+
+fun getOnlineJournalUsers(): List<Long> = synchronized(onlineJournalMap) {
+    onlineJournalMap.entries
+        .sortedByDescending { e -> e.value.firstOrNull()?.substringBefore(":")?.toIntOrNull() ?: 0 }
+        .mapNotNull { it.key.toLongOrNull() }
+}
+
+fun getOnlineJournalEntries(userId: Long): List<String> = synchronized(onlineJournalMap) {
+    onlineJournalMap[userId.toString()]?.toList() ?: emptyList()
+}
+
+fun getOnlineJournalCount(): Int = synchronized(onlineJournalMap) {
+    onlineJournalMap.size
+}
+
+fun clearOnlineJournal() {
+    synchronized(onlineJournalMap) {
+        onlineJournalMap.clear()
+        lastOnlineFlushMs = System.currentTimeMillis()
+    }
+    synchronized(localOnlineMap) {
+        localOnlineMap.clear()
+    }
+    preferences.edit()
+        .remove("local_online_journal_v1")
+        .remove("local_online_status_map")
+        .apply()
+}
 fun isGhostActive(): Boolean = ghostMode || ghostHideOnline || ghostHideStoryViews || ghostDontSendTyping || ghostDontReadContents
 var hideShareButton by BooleanPref(true)
 var showResultsBeforeVoting by BooleanPref(false)

@@ -3237,7 +3237,7 @@ public class LocaleController {
         if (user != null && user.status != null && com.exteragram.messenger.ExteraConfig.getSaveLocalOnlineStatus()) {
             int nowSec = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
             if (user.status.expires > nowSec) {
-                com.exteragram.messenger.ExteraConfig.recordUserOnline(user.id, nowSec);
+                com.exteragram.messenger.ExteraConfig.recordUserActivity(user.id, nowSec, "o");
             } else if (user.status.expires == -100 || user.status.expires == -101 || user.status.expires == -102 || user.status.expires == -1000 || user.status.expires == -1001 || user.status.expires == -1002) {
                 int localSeen = com.exteragram.messenger.ExteraConfig.getLocalUserOnline(user.id);
                 if (localSeen > 0) {

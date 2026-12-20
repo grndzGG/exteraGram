@@ -19276,6 +19276,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     threadId = update.top_msg_id;
                 } else if (baseUpdate instanceof TL_update.TL_updateUserTyping) {
                     TL_update.TL_updateUserTyping update = (TL_update.TL_updateUserTyping) baseUpdate;
+                    ExteraConfig.recordUserActivity(update.user_id, getConnectionsManager().getCurrentTime(), "t");
                     userId = update.user_id;
                     action = update.action;
                     chatId = 0;

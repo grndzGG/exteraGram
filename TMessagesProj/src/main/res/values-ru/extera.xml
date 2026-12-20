@@ -1506,4 +1506,11 @@
     <string name="GhostStatusOnline">Прочитано онлайн</string>
     <string name="SaveLocalOnlineStatus">Локальная история онлайна</string>
     <string name="SaveLocalOnlineStatusInfo">Запоминает время, когда клиент видел пользователя в сети (для тех, у кого «был недавно»).</string>
+    <string name="SpyOnlineJournal">Журнал онлайна</string>
+    <string name="SpyOnlineJournalEmpty">Пока нет записей активности</string>
+    <string name="SpyOnlineJournalClear">Очистить журнал онлайна</string>
+    <string name="SpyOnlineJournalCleared">Журнал онлайна очищен</string>
+    <string name="SpyOnlineTypeOnline">В сети</string>
+    <string name="SpyOnlineTypeTyping">Печатал(а)</string>
+    <string name="SpyOnlineTypeMessage">Написал(а)</string>
 </resources>
